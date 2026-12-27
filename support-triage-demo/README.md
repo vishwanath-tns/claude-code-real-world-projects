@@ -137,6 +137,18 @@ cd support-triage-demo
 
 ---
 
+## 4-Page Handwritten Pocket Book
+
+| Page 1 — Setup, Orders DB & Tickets | Page 2 — Schema + Zero-AI Policy Gate |
+|---|---|
+| ![Page 1](pocket-book/page-01-setup-and-data.png) | ![Page 2](pocket-book/page-02-classifier-and-code-gate.png) |
+
+| Page 3 — Wire & Run `triage.ps1` | Page 4 — Live Results & Cost Receipts |
+|---|---|
+| ![Page 3](pocket-book/page-03-run-workflow-script.png) | ![Page 4](pocket-book/page-04-live-tests-and-receipts.png) |
+
+---
+
 ## Why `CLAUDE.md` Is Still Skipped Here
 Both Claude calls run with `--tools=""` on tiny, explicit text inputs — Claude is not exploring or editing a repository codebase yet. `CLAUDE.md` enters the picture in **Project 3 (Automated PR Code Review)**, where Claude inspects real source code and needs project-wide engineering standards.
 

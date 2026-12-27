@@ -105,6 +105,18 @@ At ~2.2 cents per run, `$5.00` in prepaid credits covers **220+ meeting transcri
 
 ---
 
+## 4-Page Handwritten Pocket Book
+
+| Page 1 — Setup & Transcript | Page 2 — JSON Contract (`form.json`) |
+|---|---|
+| ![Page 1](pocket-book/page-01-setup-and-files.png) | ![Page 2](pocket-book/page-02-json-contract-form.png) |
+
+| Page 3 — Run Live & Windows Fix | Page 4 — Live Output & Cost Receipt |
+|---|---|
+| ![Page 3](pocket-book/page-03-run-command-and-fix.png) | ![Page 4](pocket-book/page-04-live-result-and-receipt.png) |
+
+---
+
 ## Why `CLAUDE.md` Is Skipped Here
 This project passes a single self-contained file with `--tools=""`. There is no codebase to navigate or edit, so `CLAUDE.md` is intentionally skipped here and introduced in **Project 3**.
 
