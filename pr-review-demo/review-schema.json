@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "properties": {
+    "reviewer": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["APPROVE", "NEEDS_CHANGES", "BLOCK_PR"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW"]
+          },
+          "file": {
+            "type": "string"
+          },
+          "line": {
+            "type": "integer"
+          },
+          "rule_id": {
+            "type": "string"
+          },
+          "issue": {
+            "type": "string"
+          },
+          "fix": {
+            "type": "string"
+          }
+        },
+        "required": ["severity", "file", "line", "rule_id", "issue", "fix"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["reviewer", "verdict", "summary", "findings"],
+  "additionalProperties": false
+}

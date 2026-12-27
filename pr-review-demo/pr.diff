@@ -1,0 +1,45 @@
+diff --git a/user_service.py b/user_service.py
+index 4a1b2c3..9d8e7f6 100644
+--- a/user_service.py
++++ b/user_service.py
+@@ -4,6 +4,9 @@ from __future__ import annotations
+ 
+ import logging
+ import sqlite3
++import os
+ from typing import Any
+ 
+ logger = logging.getLogger(__name__)
++FALLBACK_RESET_SECRET = "demo-hardcoded-token-do-not-use"
+ 
+ 
+ def get_user_by_id(conn: sqlite3.Connection, user_id: int) -> dict[str, Any] | None:
+@@ -17,3 +20,30 @@ def get_user_by_id(conn: sqlite3.Connection, user_id: int) -> dict[str, Any] |
+         logger.info("User lookup missed for user_id=%s", user_id)
+         return None
+     return {"id": row[0], "email": row[1], "role": row[2]}
++
++
++def find_user_role_by_email(conn, email):
++    print("Searching for email:", email)
++    cursor = conn.execute(
++        f"SELECT id, email, role FROM users WHERE email = '{email}'"
++    )
++    r = cursor.fetchone()
++    return r[2]
++
++
++def get_average_order_value(amounts):
++    total = sum(amounts)
++    return total / len(amounts)
++
++
++def get_reset_secret(name):
++    try:
++        return os.environ[name]
++    except:
++        return FALLBACK_RESET_SECRET
++
++
++def is_admin(u):
++    return u["role"] == "admin"
