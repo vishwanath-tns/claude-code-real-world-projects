@@ -30,6 +30,7 @@ result.json (strict structured_output: actions[] + open_questions[])
 |---|---|
 | [`notes.txt`](notes.txt) | A 6-line realistic team sync transcript containing tasks, owners, dates, and 1 hidden open question. |
 | [`form.json`](form.json) | A strict JSON Schema contract requiring `actions[]` (`owner`, `task`, `due_date`) and `open_questions[]`. |
+| [`extract_notes.py`](extract_notes.py) | Cross-platform Python version (standard library only, zero `pip install`, zero API keys in code). |
 
 ### Why Keep Transcripts in `notes.txt`?
 Never hardcode raw text inside your CLI command. Piping `notes.txt` into `stdin` lets you run the exact same command across 100 future meetings without editing the prompt.
@@ -74,6 +75,14 @@ Get-Content .\notes.txt -Raw | claude `
 | `--json-schema $schema` | Enforces `form.json` so every required key is guaranteed present. |
 
 *(On macOS/Linux Bash, you can skip the quote-escaping workaround and pass `--json-schema "$(cat form.json)"` directly.)*
+
+### Option B: Run the Cross-Platform Python Version (Windows / macOS / Linux)
+Zero external packages required (uses Python's standard library + your local `claude` CLI auth — **no API keys stored in code**):
+
+```bash
+cd meeting-notes-demo
+python extract_notes.py
+```
 
 ---
 

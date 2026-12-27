@@ -47,6 +47,7 @@ If you feed `"URGENT!! Please refund my order right now!"` into one big prompt, 
 | [`ticket-1-valid.txt`](ticket-1-valid.txt) | Polite refund request for `ORD-101` (`$49`, 12 days old) → should **AUTO-APPROVE**. |
 | [`ticket-2-expired.txt`](ticket-2-expired.txt) | Pushy `"URGENT!!"` refund demand for `ORD-102` (`$75`, 45 days old) → should **DENY (PAST 30 DAYS)**. |
 | [`triage.ps1`](triage.ps1) | Complete Windows PowerShell 5.1 pipeline script wiring Steps 1, 2, and 3 together. |
+| [`triage.py`](triage.py) | Cross-platform Python version (standard library only, zero `pip install`, zero API keys in code). |
 
 ---
 
@@ -109,8 +110,9 @@ Write-Host ("`nTotal Workflow Cost (Step 1 + Step 3): `${0:N4} | Step 2 Code Cos
 
 ---
 
-## Run Both Live Tests (Windows PowerShell 5.1)
+## Run Both Live Tests
 
+### Option A: Windows PowerShell 5.1
 ```powershell
 cd support-triage-demo
 
@@ -119,6 +121,19 @@ cd support-triage-demo
 
 # Test 2: Urgent 45-day order ($75) -> REFUND_DENIED_PAST_30_DAYS
 .\triage.ps1 -TicketFile .\ticket-2-expired.txt
+```
+
+### Option B: Cross-Platform Python (Windows / macOS / Linux)
+Zero external packages required (uses Python's standard library + your local `claude` CLI auth — **no API keys stored in code**):
+
+```bash
+cd support-triage-demo
+
+# Test 1: Valid 12-day order ($49) -> AUTO_REFUND_APPROVED
+python triage.py ticket-1-valid.txt
+
+# Test 2: Urgent 45-day order ($75) -> REFUND_DENIED_PAST_30_DAYS
+python triage.py ticket-2-expired.txt
 ```
 
 ---

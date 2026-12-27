@@ -7,6 +7,10 @@ result.json
 step1-result.json
 *-result.json
 
+# Python bytecode
+__pycache__/
+*.pyc
+
 # OS / Editor noise
 .DS_Store
 Thumbs.db
