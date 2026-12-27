@@ -1,0 +1,23 @@
+[
+  {
+    "order_id": "ORD-101",
+    "customer_name": "Meera",
+    "amount_usd": 49,
+    "order_age_days": 12,
+    "fraud_flag": false
+  },
+  {
+    "order_id": "ORD-102",
+    "customer_name": "Karthik",
+    "amount_usd": 75,
+    "order_age_days": 45,
+    "fraud_flag": false
+  },
+  {
+    "order_id": "ORD-103",
+    "customer_name": "Dev",
+    "amount_usd": 250,
+    "order_age_days": 5,
+    "fraud_flag": false
+  }
+]

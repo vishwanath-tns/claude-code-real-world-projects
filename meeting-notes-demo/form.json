@@ -1,0 +1,22 @@
+﻿{
+  "type": "object",
+  "properties": {
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "owner": { "type": "string" },
+          "task": { "type": "string" },
+          "due_date": { "type": "string" }
+        },
+        "required": ["owner", "task", "due_date"]
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["actions", "open_questions"]
+}

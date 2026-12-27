@@ -1,0 +1,6 @@
+﻿Priya: Okay team, quick sync before Friday's launch.
+Rohan: I still need to fix the login timeout bug. I can finish it by Thursday evening.
+Priya: Great. Ananya, can you update the pricing FAQ page before Friday noon?
+Ananya: Sure, I'll do that. Also, do we know if the support team got the new refund policy doc?
+Priya: Good question, nobody confirmed yet. Let's check with ops.
+Rohan: Also, I'll send the final test report to Priya on Friday morning.

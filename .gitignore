@@ -1,0 +1,14 @@
+# Secrets & environment
+.env
+.env.*
+
+# Generated CLI run outputs
+result.json
+step1-result.json
+*-result.json
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
