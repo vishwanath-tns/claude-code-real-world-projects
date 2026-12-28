@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.3" fill="#DDD6C7"/>
+    </pattern>
+    <filter id="noteShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1E2430" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Sketchbook Paper Background -->
+  <rect width="1200" height="1500" fill="#FFFDF7"/>
+  <rect width="1200" height="1500" fill="url(#dotGrid)"/>
+  <path d="M 86 58 Q 84 750 87 1442" fill="none" stroke="#F4B8A8" stroke-width="2" opacity="0.65"/>
+
+  <!-- Hand-Drawn Outer Sketch Border -->
+  <path d="M 46 48 Q 600 42 1154 47 Q 1160 750 1153 1452 Q 600 1458 47 1453 Q 40 750 46 48 Z"
+        fill="none" stroke="#2D3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 54 Q 600 49 1148 53" fill="none" stroke="#2D3142" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Running Header -->
+  <text x="108" y="104" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#64748B">PROJECT 4 POCKET BOOK  •  LEVEL 4: SANDBOXED AGENT</text>
+  <path d="M 962 72 Q 1040 68 1114 73 Q 1120 94 1113 114 Q 1038 118 964 113 Q 957 92 962 72 Z"
+        fill="#FEF08A" stroke="#2D3142" stroke-width="2.2"/>
+  <text x="1038" y="101" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#1E2430">Page 1 / 4</text>
+  <path d="M 106 126 Q 600 122 1116 127" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- Chapter Tag -->
+  <path d="M 108 148 Q 410 144 712 149 Q 716 170 711 188 Q 410 192 109 187 Q 104 168 108 148 Z"
+        fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <text x="410" y="175" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="18" font-weight="700" fill="#991B1B">FIRST TIME WE GIVE AI WRITE + BASH POWERS!</text>
+
+  <!-- Highlighter behind Title -->
+  <path d="M 108 248 Q 570 242 1030 248 L 1024 282 Q 568 286 106 280 Z" fill="#FEF08A" opacity="0.88"/>
+  <text x="108" y="268" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="35" font-weight="700" fill="#1E2430">Project 4: Automated Bug Fixer (Draft PR)</text>
+  <text x="108" y="320" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#B91C1C">Why We Call It "Sandboxed" + Repo File Map</text>
+  <path d="M 108 334 Q 158 342 208 334 T 308 334 T 408 334 T 508 334 T 608 334 T 708 334 T 808 334"
+        fill="none" stroke="#DC2626" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- CARD 1: LEVEL 3 VS LEVEL 4 -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 360 Q 600 354 1094 361 Q 1099 530 1093 700 Q 600 706 109 699 Q 104 530 108 360 Z"
+          fill="#FEF2F2" stroke="#DC2626" stroke-width="2.6"/>
+  </g>
+  <text x="140" y="402" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="23" font-weight="700" fill="#991B1B">1. The Big Jump: Read-Only (L3) → Write + Execute (L4)</text>
+
+  <!-- Left box: Level 3 -->
+  <rect x="138" y="426" width="448" height="248" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.2"/>
+  <rect x="154" y="440" width="268" height="28" rx="6" fill="#DCFCE7"/>
+  <text x="288" y="459" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#166534">Project 3: Read-Only</text>
+  <text x="154" y="496" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#166534">Safe by construction</text>
+  <text x="154" y="528" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Only allowed Read / Grep / Glob</text>
+  <text x="154" y="558" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Cannot change a single byte</text>
+  <text x="154" y="588" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Worst hallucination = noisy review</text>
+  <text x="154" y="648" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#15803D">Blast Radius: ZERO</text>
+
+  <!-- Right box: Level 4 -->
+  <rect x="614" y="426" width="448" height="248" rx="12" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.2"/>
+  <rect x="630" y="440" width="290" height="28" rx="6" fill="#FEE2E2"/>
+  <text x="775" y="459" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#991B1B">Project 4: Edit + Bash</text>
+  <text x="630" y="496" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#991B1B">Needs a hard deterministic cage!</text>
+  <text x="630" y="528" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Must Edit code &amp; run tests in a loop</text>
+  <text x="630" y="558" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Risk: cheat by weakening tests/</text>
+  <text x="630" y="588" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Risk: read .env, rm files, git push</text>
+  <text x="630" y="648" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#B91C1C">CLAUDE.md = guidance; Hook = law</text>
+
+  <!-- CARD 2: REPO FILE MAP -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 730 Q 600 724 1094 731 Q 1099 966 1093 1200 Q 600 1206 109 1199 Q 104 966 108 730 Z"
+          fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.6"/>
+  </g>
+  <text x="140" y="772" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="23" font-weight="700" fill="#1E3A8A">2. GitHub Repo File Map (bug-fixer-demo/)</text>
+
+  <rect x="140" y="794" width="920" height="380" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+  <text x="164" y="828" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#FDE047">bug-fixer-demo/</text>
+  <text x="164" y="860" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#FDA4AF">├── .claude/settings.json           # Wires PreToolUse hook on Edit/Write/Bash</text>
+  <text x="164" y="890" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#FDA4AF">├── .claude/hooks/sandbox_guard.py  # Wall 1 (files) + Wall 2 (commands)</text>
+  <text x="164" y="920" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#86EFAC">├── .claude/hooks/test_sandbox_guard.py  # 10 adversarial self-tests ($0.0000)</text>
+  <text x="164" y="952" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#C4B5FD">├── CLAUDE.md                       # Coding standards + boundary rules</text>
+  <text x="164" y="982" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#F8FAFC">├── bug-report.md                   # Realistic GitHub issue (2 billing bugs)</text>
+  <text x="164" y="1012" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#93C5FD">├── src/billing.py                  # ONLY file the agent is allowed to edit</text>
+  <text x="164" y="1042" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#F8FAFC">├── tests/test_billing.py           # 8 unittest cases (protected from edits!)</text>
+  <text x="164" y="1072" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#94A3B8">├── fixtures/billing_buggy.py       # Pristine buggy copy for --reset</text>
+  <text x="164" y="1102" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#93C5FD">├── draft-pr-schema.json            # Flat string schema for Draft PR output</text>
+  <text x="164" y="1132" xml:space="preserve" font-family="Consolas, monospace" font-size="16" fill="#FDE047">└── fix_bug.py                      # Orchestrator + tracer + independent gate</text>
+  <text x="164" y="1160" xml:space="preserve" font-family="Consolas, monospace" font-size="14" fill="#94A3B8">    (gitignored outputs: draft-pr.md, draft-pr.json, traces/YYYY-MM-DD_HH-MM-SS/)</text>
+
+  <!-- BOTTOM NOTE -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 1228 Q 600 1222 1094 1229 Q 1099 1296 1093 1364 Q 600 1370 109 1363 Q 104 1296 108 1228 Z"
+          fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+    <path d="M 548 1214 L 652 1211 L 656 1238 L 544 1240 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.5" opacity="0.85"/>
+  </g>
+  <text x="142" y="1272" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#B45309">CORE RULE OF LEVEL 4 AGENTS</text>
+  <text x="142" y="1310" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#1E2430">Never rely on prompts alone for safety — enforce hard walls in code.</text>
+  <text x="142" y="1342" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="18" fill="#334155">Zero pip installs, zero API keys in code, repeatable anytime with python fix_bug.py --reset.</text>
+
+  <!-- Footer -->
+  <text x="108" y="1418" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#64748B">Project 4 Pocket Book • Level 4</text>
+  <text x="1094" y="1418" text-anchor="end" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#B91C1C">Next: The 5 Walls of the Sandbox →</text>
+</svg>

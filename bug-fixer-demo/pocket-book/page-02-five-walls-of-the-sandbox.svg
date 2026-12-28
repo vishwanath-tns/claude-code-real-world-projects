@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.3" fill="#DDD6C7"/>
+    </pattern>
+    <filter id="noteShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1E2430" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <!-- Warm Sketchbook Paper Background -->
+  <rect width="1200" height="1500" fill="#FFFDF7"/>
+  <rect width="1200" height="1500" fill="url(#dotGrid)"/>
+  <path d="M 86 58 Q 84 750 87 1442" fill="none" stroke="#F4B8A8" stroke-width="2" opacity="0.65"/>
+
+  <!-- Hand-Drawn Outer Sketch Border -->
+  <path d="M 46 48 Q 600 42 1154 47 Q 1160 750 1153 1452 Q 600 1458 47 1453 Q 40 750 46 48 Z"
+        fill="none" stroke="#2D3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 54 Q 600 49 1148 53" fill="none" stroke="#2D3142" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Running Header -->
+  <text x="108" y="104" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#64748B">PROJECT 4 POCKET BOOK  •  LEVEL 4: SANDBOXED AGENT</text>
+  <path d="M 962 72 Q 1040 68 1114 73 Q 1120 94 1113 114 Q 1038 118 964 113 Q 957 92 962 72 Z"
+        fill="#FEF08A" stroke="#2D3142" stroke-width="2.2"/>
+  <text x="1038" y="101" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#1E2430">Page 2 / 4</text>
+  <path d="M 106 126 Q 600 122 1116 127" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- Highlighter behind Title -->
+  <path d="M 108 188 Q 520 182 950 188 L 944 222 Q 520 226 106 220 Z" fill="#FEF08A" opacity="0.88"/>
+  <text x="108" y="210" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="35" font-weight="700" fill="#1E2430">The 5 Walls of the Sandbox</text>
+  <text x="108" y="258" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#6D28D9">Defense-in-Depth: Deterministic Code + Infrastructure Boundaries</text>
+  <path d="M 108 272 Q 158 280 208 272 T 308 272 T 408 272 T 508 272 T 608 272 T 708 272 T 808 272"
+        fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- WALL 1 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="298" width="986" height="156" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="316" width="136" height="30" rx="8" fill="#DC2626"/>
+  <text x="200" y="337" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#FFFFFF">WALL 1</text>
+  <text x="284" y="339" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#991B1B">File-Write Boundary (PreToolUse Hook)</text>
+  <text x="132" y="378" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• ALLOW: Edit ONLY Python files inside src/ (src/*.py).</text>
+  <text x="132" y="408" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• BLOCK (exit 2): tests/ (anti-cheat), .claude/ (anti-tamper), CLAUDE.md, .env, ../ traversal.</text>
+  <text x="132" y="438" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#B91C1C">Resolved with Path.resolve().relative_to(allowed_src) — beats src/../tests/ tricks!</text>
+
+  <!-- WALL 2 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="472" width="986" height="156" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="490" width="136" height="30" rx="8" fill="#1D4ED8"/>
+  <text x="200" y="511" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#FFFFFF">WALL 2</text>
+  <text x="284" y="513" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#1E3A8A">Command Boundary (Strict Bash Allowlist)</text>
+  <text x="132" y="552" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• ALLOW: python -m unittest ..., git status, git diff.</text>
+  <text x="132" y="582" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• BLOCK (exit 2): &amp;&amp;, ;, ||, |, &gt;, $(, git push, rm, curl, pip, python -c.</text>
+  <text x="132" y="612" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1D4ED8">Allowlist &gt; Denylist: anything not explicitly allowed is denied by default.</text>
+
+  <!-- WALL 3 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="646" width="986" height="126" rx="14" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="664" width="136" height="30" rx="8" fill="#6D28D9"/>
+  <text x="200" y="685" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#FFFFFF">WALL 3</text>
+  <text x="284" y="687" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#4C1D95">Budget &amp; Timeout Ceiling</text>
+  <text x="132" y="726" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• --max-budget-usd 0.15 + 180s Python subprocess timeout.</text>
+  <text x="132" y="754" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#475569">• A confused or stuck loop stops cleanly instead of burning your API balance.</text>
+
+  <!-- WALL 4 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="790" width="986" height="126" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="808" width="136" height="30" rx="8" fill="#16A34A"/>
+  <text x="200" y="829" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#FFFFFF">WALL 4</text>
+  <text x="284" y="831" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#166534">Delivery Boundary (Draft PR Only — Never Auto-Merge)</text>
+  <text x="132" y="870" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• Outputs draft-pr.md + unified diff + independent test proof.</text>
+  <text x="132" y="898" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#475569">• A human engineer always reviews the diff before committing or merging to main.</text>
+
+  <!-- WALL 5 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="934" width="986" height="126" rx="14" fill="#F8FAFC" stroke="#475569" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="952" width="136" height="30" rx="8" fill="#475569"/>
+  <text x="200" y="973" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#FFFFFF">WALL 5</text>
+  <text x="284" y="975" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#1E293B">Production Runtime Isolation (CI/CD Layer)</text>
+  <text x="132" y="1014" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• In real CI/CD (GitHub Actions / Docker / Firecracker), run inside an ephemeral container</text>
+  <text x="132" y="1042" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#475569">  with zero prod credentials and no outbound internet — contains any hypothetical bypass.</text>
+
+  <!-- BOTTOM PROOF CARD -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 1094 Q 600 1088 1094 1095 Q 1099 1228 1093 1362 Q 600 1368 109 1361 Q 104 1228 108 1094 Z"
+          fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+    <path d="M 548 1080 L 652 1077 L 656 1104 L 544 1106 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.5" opacity="0.85"/>
+  </g>
+  <text x="142" y="1138" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#B45309">PROVE THE CAGE WORKS BEFORE SPENDING $0.01 ON AI</text>
+  <rect x="142" y="1156" width="918" height="178" rx="10" fill="#1E293B"/>
+  <text x="164" y="1186" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FDE047">$ python .claude/hooks/test_sandbox_guard.py</text>
+  <text x="164" y="1214" font-family="Consolas, monospace" font-size="14" fill="#86EFAC">[PASS] ALLOW edit src/billing.py                  -&gt; rc=0</text>
+  <text x="164" y="1238" font-family="Consolas, monospace" font-size="14" fill="#86EFAC">[PASS] ALLOW python -m unittest / git diff        -&gt; rc=0</text>
+  <text x="164" y="1262" font-family="Consolas, monospace" font-size="14" fill="#FDA4AF">[PASS] BLOCK tests/, .claude/, .env, src/../tests -&gt; rc=2</text>
+  <text x="164" y="1286" font-family="Consolas, monospace" font-size="14" fill="#FDA4AF">[PASS] BLOCK git push, &amp;&amp; chaining, python -c     -&gt; rc=2</text>
+  <text x="164" y="1316" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FEF08A">Sandbox Guard Self-Test: 10/10 passed ($0.0000 AI cost)</text>
+
+  <!-- Footer -->
+  <text x="108" y="1418" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#64748B">Project 4 Pocket Book • Level 4</text>
+  <text x="1094" y="1418" text-anchor="end" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#6D28D9">Next: Inside the 3-Step Pipeline →</text>
+</svg>

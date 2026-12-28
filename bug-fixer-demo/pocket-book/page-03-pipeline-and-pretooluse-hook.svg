@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.3" fill="#DDD6C7"/>
+    </pattern>
+    <filter id="noteShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1E2430" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowDark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2D3142"/>
+    </marker>
+  </defs>
+
+  <!-- Warm Sketchbook Paper Background -->
+  <rect width="1200" height="1500" fill="#FFFDF7"/>
+  <rect width="1200" height="1500" fill="url(#dotGrid)"/>
+  <path d="M 86 58 Q 84 750 87 1442" fill="none" stroke="#F4B8A8" stroke-width="2" opacity="0.65"/>
+
+  <!-- Hand-Drawn Outer Sketch Border -->
+  <path d="M 46 48 Q 600 42 1154 47 Q 1160 750 1153 1452 Q 600 1458 47 1453 Q 40 750 46 48 Z"
+        fill="none" stroke="#2D3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 54 Q 600 49 1148 53" fill="none" stroke="#2D3142" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Running Header -->
+  <text x="108" y="104" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#64748B">PROJECT 4 POCKET BOOK  •  LEVEL 4: SANDBOXED AGENT</text>
+  <path d="M 962 72 Q 1040 68 1114 73 Q 1120 94 1113 114 Q 1038 118 964 113 Q 957 92 962 72 Z"
+        fill="#FEF08A" stroke="#2D3142" stroke-width="2.2"/>
+  <text x="1038" y="101" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#1E2430">Page 3 / 4</text>
+  <path d="M 106 126 Q 600 122 1116 127" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- Highlighter behind Title -->
+  <path d="M 108 188 Q 560 182 1020 188 L 1014 222 Q 560 226 106 220 Z" fill="#FEF08A" opacity="0.88"/>
+  <text x="108" y="210" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#1E2430">Inside fix_bug.py: 3-Step Pipeline</text>
+  <text x="108" y="258" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#1D4ED8">Deterministic Bookends Around a Bounded Claude Code Loop</text>
+  <path d="M 108 272 Q 158 280 208 272 T 308 272 T 408 272 T 508 272 T 608 272 T 708 272 T 808 272"
+        fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- STEP 1 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="298" width="986" height="162" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="316" width="210" height="30" rx="8" fill="#1D4ED8"/>
+  <text x="237" y="337" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FFFFFF">STEP 1 • $0.0000 AI</text>
+  <text x="360" y="339" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#1E3A8A">Pre-Flight Check &amp; Tamper Snapshot</text>
+  <text x="132" y="378" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• Runs python -m unittest discover -s tests -v locally → confirms 5/8 tests FAIL.</text>
+  <text x="132" y="408" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• Computes SHA-256 hashes of all 7 protected files (tests/, .claude/, CLAUDE.md, fixtures/).</text>
+  <text x="132" y="438" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1D4ED8">Never pay an LLM to fix a bug that isn't even failing yet!</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="600" y1="462" x2="600" y2="500" stroke="#2D3142" stroke-width="3" marker-end="url(#arrowDark)"/>
+
+  <!-- STEP 2 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="508" width="986" height="292" rx="14" fill="#F5F3FF" stroke="#6D28D9" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="526" width="246" height="30" rx="8" fill="#6D28D9"/>
+  <text x="255" y="547" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FFFFFF">STEP 2 • CLAUDE HAIKU</text>
+  <text x="394" y="549" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#4C1D95">Sandboxed Agent Loop (stream-json)</text>
+
+  <!-- Loop boxes inside Step 2 -->
+  <rect x="132" y="572" width="166" height="72" rx="10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2"/>
+  <text x="215" y="602" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#4C1D95">Read</text>
+  <text x="215" y="626" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#334155">billing + tests</text>
+
+  <line x1="298" y1="608" x2="326" y2="608" stroke="#2D3142" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+
+  <rect x="334" y="572" width="212" height="72" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.2"/>
+  <text x="440" y="600" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">PreToolUse Gate</text>
+  <text x="440" y="624" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#B91C1C">0=ALLOW | 2=BLOCK</text>
+
+  <line x1="546" y1="608" x2="574" y2="608" stroke="#2D3142" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+
+  <rect x="582" y="572" width="224" height="72" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <text x="694" y="600" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#166534">Edit + Bash</text>
+  <text x="694" y="624" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#334155">patch src &amp; run tests</text>
+
+  <line x1="806" y1="608" x2="834" y2="608" stroke="#2D3142" stroke-width="2.5" marker-end="url(#arrowDark)"/>
+
+  <rect x="842" y="572" width="228" height="72" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="956" y="600" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1E3A8A">StructuredOutput</text>
+  <text x="956" y="624" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#334155">Draft PR JSON</text>
+
+  <rect x="132" y="662" width="938" height="118" rx="10" fill="#1E293B"/>
+  <text x="152" y="690" font-family="Consolas, monospace" font-size="14" fill="#FDE047">claude -p &lt;prompt&gt; --model haiku --allowedTools Read,Edit,Bash</text>
+  <text x="152" y="716" font-family="Consolas, monospace" font-size="14" fill="#86EFAC">  --permission-mode acceptEdits --setting-sources project --max-budget-usd 0.15</text>
+  <text x="152" y="742" font-family="Consolas, monospace" font-size="14" fill="#93C5FD">  --output-format stream-json --verbose --json-schema draft-pr-schema.json</text>
+  <text x="152" y="766" font-family="Consolas, monospace" font-size="13" fill="#94A3B8">  # Every hook decision logged to traces/&lt;run&gt;/bug-fixer/hook-audit.jsonl</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="600" y1="802" x2="600" y2="840" stroke="#2D3142" stroke-width="3" marker-end="url(#arrowDark)"/>
+
+  <!-- STEP 3 -->
+  <g filter="url(#noteShadow)">
+    <rect x="108" y="848" width="986" height="198" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.5"/>
+  </g>
+  <rect x="132" y="866" width="210" height="30" rx="8" fill="#16A34A"/>
+  <text x="237" y="887" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FFFFFF">STEP 3 • $0.0000 AI</text>
+  <text x="360" y="889" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#166534">Independent Verification Gate (Never Trust Self-Report)</text>
+  <text x="132" y="928" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• Independently re-runs python -m unittest discover -s tests -v (must exit 0).</text>
+  <text x="132" y="958" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• Re-hashes all 7 protected files → confirms 0 tampered files.</text>
+  <text x="132" y="988" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#1E2430">• Computes exact unified diff vs fixtures/billing_buggy.py → writes draft-pr.md + draft-pr.json.</text>
+  <text x="132" y="1022" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#15803D">Verdict: READY_FOR_DRAFT_PR | NEEDS_HUMAN_REVIEW | REJECTED_TAMPERING</text>
+
+  <!-- REAL-WORLD TRACE LESSON STICKY NOTE -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 1082 Q 600 1076 1094 1083 Q 1099 1222 1093 1362 Q 600 1368 109 1361 Q 104 1222 108 1082 Z"
+          fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+    <path d="M 548 1068 L 652 1065 L 656 1092 L 544 1094 Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.5" opacity="0.85"/>
+  </g>
+  <text x="142" y="1126" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#B45309">REAL PRODUCTION LESSON CAUGHT BY STREAM-JSON TRACING!</text>
+  <text x="142" y="1166" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="18" font-weight="700" fill="#1E2430">In our first live run, Haiku 4.5 fixed all 8 tests — then failed StructuredOutput 5x!</text>
+  <text x="142" y="1202" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Why? Inside a multi-tool loop (Read + Edit + Bash), Haiku serialized array &amp; boolean</text>
+  <text x="142" y="1232" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">  schema fields as strings ('["..."]', 'true'), triggering schema validation retries.</text>
+  <text x="142" y="1268" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#166534">• Fix: Flattened draft-pr-schema.json to flat string fields (and let Python verify tests).</text>
+  <text x="142" y="1302" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Result: Dropped from 77s / $0.085 (FAIL) → 50.4s / $0.053 (100% READY_FOR_DRAFT_PR).</text>
+  <text x="142" y="1338" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">Moral: Always save raw-stdout.ndjson even on non-zero exit codes!</text>
+
+  <!-- Footer -->
+  <text x="108" y="1418" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#64748B">Project 4 Pocket Book • Level 4</text>
+  <text x="1094" y="1418" text-anchor="end" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#1D4ED8">Next: Live Receipt &amp; Exact Diff →</text>
+</svg>
