@@ -17,7 +17,7 @@ This series teaches the **autonomy ladder** by building 5 concrete, real-world p
 | 1 | **Meeting Notes → Clean JSON** | **Level 1:** One Request | Headless `-p`, `--model haiku`, `--tools=""`, `--json-schema` | [`meeting-notes-demo/`](meeting-notes-demo/) | Live & Verified |
 | 2 | **Support Ticket Triage & Refund Check** | **Level 2:** Routing Workflow | 2× Haiku calls + Zero-AI deterministic policy gate (`$0.0000`) | [`support-triage-demo/`](support-triage-demo/) | Live & Verified |
 | 3 | **Automated PR Code Review** | **Level 3:** Parallel Subagents | Read-only specialist subagents + `CLAUDE.md` repo standards | [`pr-review-demo/`](pr-review-demo/) | Live & Verified |
-| 4 | **Automated Bug Fixer (Draft PR)** | **Level 4:** Sandboxed Agent | Bounded agent loop + `PreToolUse` safety hooks + `CLAUDE.md` | *Coming next* | Planned |
+| 4 | **Automated Bug Fixer (Draft PR)** | **Level 4:** Sandboxed Agent | Bounded agent loop + `PreToolUse` safety hooks + `CLAUDE.md` | [`bug-fixer-demo/`](bug-fixer-demo/) | Live & Verified |
 | 5 | **Hybrid Incident Triage Pipeline** | **Level 5:** Hybrid Pipeline | Deterministic workflow + specialist subagents + human approval | *Coming next* | Planned |
 
 ---
@@ -48,3 +48,4 @@ Then open any completed project folder and follow its detailed step-by-step READ
 - [Project 1 — Meeting Notes → Clean JSON](meeting-notes-demo/README.md)
 - [Project 2 — Support Ticket Triage & Refund Check](support-triage-demo/README.md)
 - [Project 3 — Automated PR Code Review](pr-review-demo/README.md)
+- [Project 4 — Automated Bug Fixer (Draft PR)](bug-fixer-demo/README.md)

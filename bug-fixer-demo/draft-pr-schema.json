@@ -1,0 +1,38 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pr_title",
+    "root_cause_summary",
+    "changes_summary",
+    "files_modified_csv",
+    "tests_run",
+    "risk_notes"
+  ],
+  "properties": {
+    "pr_title": {
+      "type": "string",
+      "description": "Concise Draft PR title (e.g. 'fix(billing): apply discount before tax and guard proration bounds')"
+    },
+    "root_cause_summary": {
+      "type": "string",
+      "description": "Short bulleted or semicolon-separated summary of the root causes found in src/billing.py"
+    },
+    "changes_summary": {
+      "type": "string",
+      "description": "Short summary of the exact code fixes applied"
+    },
+    "files_modified_csv": {
+      "type": "string",
+      "description": "Comma-separated relative paths of modified files (e.g. 'src/billing.py')"
+    },
+    "tests_run": {
+      "type": "string",
+      "description": "Exact test command executed (e.g. 'python -m unittest discover -s tests -v')"
+    },
+    "risk_notes": {
+      "type": "string",
+      "description": "Brief reviewer notes or edge cases for human PR review"
+    }
+  }
+}
