@@ -57,7 +57,7 @@
 | [`review_pr.py`](review_pr.py) | Cross-platform Python stdlib orchestrator (parallel runner + deterministic merger) |
 | [`review-report.md`](review-report.md) | Verified output from live run (GitHub-ready PR review comment) |
 | [`review-report.json`](review-report.json) | Structured JSON receipt from live run |
-| [`pocket-book/`](pocket-book/) | 5-page Handwritten Pocket Book visual guide (`1200x1500` PNGs) |
+| [`pocket-book/`](pocket-book/) | 6-page Handwritten Code Walkthrough Pocket Book (`1200x1500` PNGs) |
 
 ---
 
@@ -102,11 +102,12 @@ python review_pr.py --fail-on-block
 
 ---
 
-## Visual Step-by-Step Pocket Book
+## Visual Code Walkthrough Pocket Book (6 Pages)
 
-Browse all 5 pages inside [`pocket-book/`](pocket-book/):
-1. `page-01-why-claude-md-and-inputs.png`
-2. `page-02-readonly-specialists-and-schema.png`
-3. `page-03-parallel-runner-and-gotchas.png`
-4. `page-04-deterministic-merger-and-ceiling.png`
-5. `page-05-live-receipt-and-takeaways.png`
+Read these 6 pages in order as a companion guide to every file in this folder ([`pocket-book/`](pocket-book/)):
+1. `page-01-repo-map-and-three-players.png` — Repo map + Manager vs. Tools (CLI) vs. Brain (LLM)
+2. `page-02-three-input-files.png` — `user_service.py` (before PR) + `pr.diff` (proposed updates) + `CLAUDE.md`
+3. `page-03-ping-pong-loop-and-autoload.png` — How `CLAUDE.md` auto-loads on every run + 4-turn Brain ↔ Hands ping-pong trace
+4. `page-04-parallel-specialists-in-code.png` — 3 lane prompts + shared schema + `ThreadPoolExecutor` + `stdin=subprocess.DEVNULL`
+5. `page-05-merger-and-severity-ceiling.png` — Run #1 production catch + deterministic `merge_and_gate()` & severity ceiling
+6. `page-06-live-receipt-and-next-steps.png` — Live terminal receipt (`2.40x` faster, `$0.0845`) + Levels 1 → 2 → 3 ladder
