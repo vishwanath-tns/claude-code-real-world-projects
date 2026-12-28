@@ -1,0 +1,5 @@
+# Local Claude CLI trace captures (contain local cwd/paths and per-run logs)
+traces/
+backups/
+__pycache__/
+*.pyc

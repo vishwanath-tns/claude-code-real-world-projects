@@ -2,10 +2,12 @@
 .env
 .env.*
 
-# Generated CLI run outputs
+# Generated CLI run outputs & local trace captures (may contain local cwd/paths)
 result.json
 step1-result.json
 *-result.json
+traces/
+backups/
 
 # Python bytecode
 __pycache__/

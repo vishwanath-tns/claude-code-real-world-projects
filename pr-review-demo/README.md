@@ -54,10 +54,12 @@
 | [`reviewers/security.md`](reviewers/security.md) | Security specialist prompt (strictly `SEC-*` rules) |
 | [`reviewers/bugs.md`](reviewers/bugs.md) | Bug & logic specialist prompt (strictly `BUG-*` rules) |
 | [`reviewers/style.md`](reviewers/style.md) | Style & maintainability specialist prompt (strictly `STYLE-*` rules, `MEDIUM`/`LOW` only) |
-| [`review_pr.py`](review_pr.py) | Cross-platform Python stdlib orchestrator (parallel runner + deterministic merger) |
+| [`review_pr.py`](review_pr.py) | Cross-platform Python stdlib orchestrator (parallel runner, `stream-json` tracing, deterministic merger) |
+| [`trace_viewer.py`](trace_viewer.py) | Zero-dependency local 3-pane GUI to inspect every Claude CLI turn, tool call, token cache, and raw JSON |
 | [`review-report.md`](review-report.md) | Verified output from live run (GitHub-ready PR review comment) |
 | [`review-report.json`](review-report.json) | Structured JSON receipt from live run |
 | [`pocket-book/`](pocket-book/) | 6-page Handwritten Code Walkthrough Pocket Book (`1200x1500` PNGs) |
+| [`trace-inspector-book/`](trace-inspector-book/) | 4-page Trace Inspector Pocket Guide (`1200x1500` PNGs) |
 
 ---
 
@@ -75,6 +77,23 @@ Optional CI mode (returns exit code `1` whenever the deterministic gate is `BLOC
 ```powershell
 python review_pr.py --fail-on-block
 ```
+
+### Built-In Claude CLI Trace Inspector GUI
+
+Every `python review_pr.py` run captures full `--output-format stream-json --verbose` traces (exact inputs, raw NDJSON output, stderr, and local/UTC timestamps) into `traces/<YYYY-MM-DD_HH-MM-SS>/` (automatically gitignored so local paths stay on your machine; pass `--no-trace` to disable).
+
+Launch the zero-dependency 3-pane Trace Inspector GUI:
+
+```powershell
+python trace_viewer.py
+```
+
+Open `http://127.0.0.1:8770` to inspect:
+- **Left Pane:** Parallel specialist calls (`security`, `bugs`, `style`) with exact start/end times, tool counts, and cost
+- **Center Pane:** Logical turns (grouped by `message.id`) showing `Thinking`, `tool_use` calls, expandable `tool_result` outputs, and the final structured findings
+- **Right Pane:** Exact raw JSON / `Full NDJSON` / `Prompt` / `Schema` / `Stderr` with live search and one-click copy
+
+See the 4-page visual guide in [`trace-inspector-book/`](trace-inspector-book/).
 
 ---
 

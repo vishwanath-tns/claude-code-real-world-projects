@@ -1,47 +1,62 @@
 {
   "final_gate": "BLOCK_PR",
-  "gate_reason": "Blocked by 1 CRITICAL and 3 HIGH findings.",
+  "gate_reason": "Blocked by 3 CRITICAL and 2 HIGH findings.",
   "severity_counts": {
-    "CRITICAL": 1,
-    "HIGH": 3,
-    "MEDIUM": 2,
+    "CRITICAL": 3,
+    "HIGH": 2,
+    "MEDIUM": 1,
     "LOW": 5
   },
   "clamped_findings": 0,
   "total_findings": 11,
   "timing": {
-    "parallel_wall_clock_s": 33.66,
-    "sequential_sum_s": 80.69,
-    "speedup_x": 2.4
+    "parallel_wall_clock_s": 27.17,
+    "sequential_sum_s": 66.74,
+    "speedup_x": 2.46
   },
-  "total_cost_usd": 0.084495,
+  "total_cost_usd": 0.074315,
   "reviewers": [
     {
       "reviewer": "security",
       "verdict": "BLOCK_PR",
       "findings_count": 2,
       "num_turns": 4,
-      "elapsed_s": 23.5,
-      "cost_usd": 0.025093,
-      "summary": "PR contains 2 critical security violations: SQL injection in find_user_role_by_email() (line 26) and hardcoded secret token (line 13). Both must be fixed before merge."
+      "total_tool_calls": 3,
+      "tool_counts": {
+        "Read": 2,
+        "StructuredOutput": 1
+      },
+      "elapsed_s": 20.11,
+      "cost_usd": 0.022706,
+      "summary": "PR contains 2 critical security violations: SQL injection in find_user_role_by_email() (SEC-01) and hardcoded secret token (SEC-02). Must fix before merge."
     },
     {
       "reviewer": "bugs",
       "verdict": "BLOCK_PR",
       "findings_count": 3,
       "num_turns": 4,
-      "elapsed_s": 33.63,
-      "cost_usd": 0.032463,
-      "summary": "Found 3 bugs: two HIGH-severity runtime crashes (unguarded fetchone() and zero-division) and one MEDIUM bare except clause that hides real errors."
+      "total_tool_calls": 3,
+      "tool_counts": {
+        "Read": 2,
+        "StructuredOutput": 1
+      },
+      "elapsed_s": 19.51,
+      "cost_usd": 0.022438,
+      "summary": "Found 3 critical bugs: unguarded fetchone() result, unguarded division, and bare except clause. All will cause runtime crashes or silently hide errors."
     },
     {
       "reviewer": "style",
       "verdict": "NEEDS_CHANGES",
       "findings_count": 6,
       "num_turns": 4,
-      "elapsed_s": 23.56,
-      "cost_usd": 0.026939,
-      "summary": "Found 6 style and maintainability violations: 1 STYLE-01 (print instead of logger), 5 STYLE-02 (missing type hints and single-letter variable names). All new functions lack proper typing and use deprecated logging patterns."
+      "total_tool_calls": 3,
+      "tool_counts": {
+        "Read": 2,
+        "StructuredOutput": 1
+      },
+      "elapsed_s": 27.12,
+      "cost_usd": 0.02917,
+      "summary": "Found 6 style and maintainability violations: missing type hints on 4 functions, one print() instead of logger.info(), and one single-letter variable name for a domain object. All issues violate STYLE-01 or STYLE-02 rules."
     }
   ],
   "findings": [
@@ -50,35 +65,44 @@
       "file": "user_service.py",
       "line": 26,
       "rule_id": "SEC-01",
-      "issue": "SQL injection vulnerability: email parameter directly interpolated into SQL query using f-string",
-      "fix": "Use parameterized query with ? placeholder: cursor = conn.execute(\"SELECT id, email, role FROM users WHERE email = ?\", (email,))",
+      "issue": "SQL injection vulnerability: email parameter is directly interpolated into SQL query using f-string without parameterization. Attacker can inject arbitrary SQL by providing email like: foo' OR '1'='1",
+      "fix": "Use parameterized query with ? placeholders: cursor = conn.execute('SELECT id, email, role FROM users WHERE email = ?', (email,))",
       "reviewer": "security"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "user_service.py",
+      "line": 29,
+      "rule_id": "BUG-01",
+      "issue": "No guard check for None after cursor.fetchone(). If email not found, r is None and r[2] crashes with TypeError.",
+      "fix": "Add guard check: if r is None: return None (or appropriate default). Then safely return r[2].",
+      "reviewer": "bugs"
+    },
+    {
+      "severity": "CRITICAL",
+      "file": "user_service.py",
+      "line": 34,
+      "rule_id": "BUG-02",
+      "issue": "Division by len(amounts) without checking for empty list. If amounts is empty, raises ZeroDivisionError.",
+      "fix": "Add guard: if not amounts: return 0 (or handle empty case). Then compute total / len(amounts).",
+      "reviewer": "bugs"
     },
     {
       "severity": "HIGH",
       "file": "user_service.py",
       "line": 13,
       "rule_id": "SEC-02",
-      "issue": "Hardcoded secret token 'demo-hardcoded-token-do-not-use' exposed in source code",
-      "fix": "Remove hardcoded fallback. Read secrets exclusively from os.environ[name] and let KeyError raise if missing",
+      "issue": "Hardcoded secret token in source code. FALLBACK_RESET_SECRET contains a token value that must never be committed, even as a demo/fallback. All secrets must come from environment variables only.",
+      "fix": "Remove hardcoded token. Modify get_reset_secret() to raise exception if environment variable missing, or use secure secret management. Never store fallback tokens in code.",
       "reviewer": "security"
     },
     {
       "severity": "HIGH",
       "file": "user_service.py",
-      "line": 29,
-      "rule_id": "BUG-01",
-      "issue": "No guard for None result from fetchone(). Line 28 fetches a result that can be None; line 29 immediately indexes it without checking, causing TypeError if no matching email is found.",
-      "fix": "Add `if r is None: return None` before line 29, or return a default value. Example: `if r is None:\\n        logger.info(...); return None\\n    return r[2]`",
-      "reviewer": "bugs"
-    },
-    {
-      "severity": "HIGH",
-      "file": "user_service.py",
-      "line": 34,
-      "rule_id": "BUG-02",
-      "issue": "No guard for empty list. If amounts is empty, len(amounts) is 0, causing ZeroDivisionError on line 34.",
-      "fix": "Add check before division: `if not amounts: return 0` or handle the empty case appropriately.",
+      "line": 40,
+      "rule_id": "BUG-03",
+      "issue": "Bare except clause catches all exceptions silently, hiding real bugs and OS errors. Should catch only KeyError.",
+      "fix": "Change except: to except KeyError: to catch only the expected missing environment variable case.",
       "reviewer": "bugs"
     },
     {
@@ -86,26 +110,17 @@
       "line": 24,
       "rule_id": "STYLE-01",
       "severity": "MEDIUM",
-      "issue": "Uses print() instead of logger for logging. Service functions must use logger.info() or logger.warning().",
-      "fix": "Replace 'print(\"Searching for email:\", email)' with 'logger.info(\"Searching for email: %s\", email)'",
+      "issue": "Using print() instead of logger.info() in service function. Must use logger for consistent logging.",
+      "fix": "logger.info(\"Searching for email: %s\", email)",
       "reviewer": "style"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "user_service.py",
-      "line": 40,
-      "rule_id": "BUG-03",
-      "issue": "Bare except clause catches all exceptions, including real bugs. Should catch only KeyError for missing environment variable.",
-      "fix": "Change `except:` to `except KeyError:` to only catch the expected missing-variable case and let other errors propagate.",
-      "reviewer": "bugs"
     },
     {
       "file": "user_service.py",
       "line": 23,
       "rule_id": "STYLE-02",
       "severity": "LOW",
-      "issue": "Function find_user_role_by_email() lacks type hints for parameters (conn, email) and return type. Must match pattern of get_user_by_id().",
-      "fix": "Add type hints: def find_user_role_by_email(conn: sqlite3.Connection, email: str) -> str | None:",
+      "issue": "Function find_user_role_by_email is missing type hints for parameters (conn, email) and return type. Must match the pattern used in get_user_by_id().",
+      "fix": "def find_user_role_by_email(conn: sqlite3.Connection, email: str) -> str:",
       "reviewer": "style"
     },
     {
@@ -113,8 +128,8 @@
       "line": 28,
       "rule_id": "STYLE-02",
       "severity": "LOW",
-      "issue": "Single-letter variable name 'r' used for domain object (row). Use descriptive names.",
-      "fix": "Rename 'r' to 'row' and return 'row[2]' instead of 'r[2]'",
+      "issue": "Single-letter variable name 'r' used for domain object (cursor result row). Must use descriptive name like 'row'.",
+      "fix": "row = cursor.fetchone()",
       "reviewer": "style"
     },
     {
@@ -122,8 +137,8 @@
       "line": 32,
       "rule_id": "STYLE-02",
       "severity": "LOW",
-      "issue": "Function get_average_order_value() lacks type hints for parameter 'amounts' and return type.",
-      "fix": "Add type hints: def get_average_order_value(amounts: list[float]) -> float:",
+      "issue": "Function get_average_order_value is missing type hints for parameter amounts and return type.",
+      "fix": "def get_average_order_value(amounts: list[float]) -> float:",
       "reviewer": "style"
     },
     {
@@ -131,8 +146,8 @@
       "line": 37,
       "rule_id": "STYLE-02",
       "severity": "LOW",
-      "issue": "Function get_reset_secret() lacks type hints for parameter 'name' and return type.",
-      "fix": "Add type hints: def get_reset_secret(name: str) -> str:",
+      "issue": "Function get_reset_secret is missing type hints for parameter name and return type.",
+      "fix": "def get_reset_secret(name: str) -> str:",
       "reviewer": "style"
     },
     {
@@ -140,8 +155,8 @@
       "line": 44,
       "rule_id": "STYLE-02",
       "severity": "LOW",
-      "issue": "Function is_admin() uses single-letter parameter 'u' for domain object and lacks type hints.",
-      "fix": "Change signature to: def is_admin(user: dict[str, Any]) -> bool: and update body to use 'user' instead of 'u'",
+      "issue": "Function is_admin uses single-letter parameter name 'u' for domain object (user dict) and is missing type hints for parameter and return type.",
+      "fix": "def is_admin(user: dict[str, Any]) -> bool:",
       "reviewer": "style"
     }
   ]
