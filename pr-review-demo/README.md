@@ -60,6 +60,7 @@
 | [`review-report.json`](review-report.json) | Structured JSON receipt from live run |
 | [`pocket-book/`](pocket-book/) | 6-page Handwritten Code Walkthrough Pocket Book (`1200x1500` PNGs) |
 | [`trace-inspector-book/`](trace-inspector-book/) | 4-page Trace Inspector Pocket Guide (`1200x1500` PNGs) |
+| [`orchestrator-book/`](orchestrator-book/) | 6-page `review_pr.py` Orchestrator Deep-Dive Pocket Book (`1200x1500` PNGs) |
 
 ---
 
