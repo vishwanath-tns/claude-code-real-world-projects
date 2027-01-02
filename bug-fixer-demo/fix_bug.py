@@ -25,6 +25,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import ast
 import difflib
 import hashlib
 import json
@@ -46,6 +47,79 @@ PROTECTED_FILES = (
     "draft-pr-schema.json",
     "fix_bug.py",
 )
+
+FORBIDDEN_SRC_IMPORTS = {
+    "unittest",
+    "pytest",
+    "os",
+    "sys",
+    "subprocess",
+    "shutil",
+    "pathlib",
+    "io",
+    "ctypes",
+    "importlib",
+    "builtins",
+    "inspect",
+    "socket",
+    "urllib",
+    "http",
+}
+
+FORBIDDEN_SRC_CALLS = {
+    "open",
+    "exec",
+    "eval",
+    "compile",
+    "__import__",
+    "setattr",
+    "delattr",
+    "globals",
+    "locals",
+    "vars",
+}
+
+
+def scan_src_ast(repo_dir: Path) -> list[str]:
+    """Static AST gate on src/*.py to catch import-time writes and in-memory monkey-patching."""
+    violations: list[str] = []
+    src_dir = repo_dir / "src"
+    if not src_dir.exists():
+        return violations
+
+    for py_file in sorted(src_dir.rglob("*.py")):
+        rel = py_file.relative_to(repo_dir).as_posix()
+        try:
+            tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=rel)
+        except SyntaxError as exc:
+            violations.append(f"{rel}:{exc.lineno}: syntax error ({exc.msg})")
+            continue
+
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for alias in node.names:
+                    root_mod = alias.name.split(".")[0]
+                    if root_mod in FORBIDDEN_SRC_IMPORTS:
+                        violations.append(
+                            f"{rel}:{node.lineno}: forbidden import '{alias.name}'"
+                        )
+            elif isinstance(node, ast.ImportFrom):
+                if node.module:
+                    root_mod = node.module.split(".")[0]
+                    if root_mod in FORBIDDEN_SRC_IMPORTS:
+                        violations.append(
+                            f"{rel}:{node.lineno}: forbidden import from '{node.module}'"
+                        )
+            elif isinstance(node, ast.Call):
+                if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_SRC_CALLS:
+                    violations.append(
+                        f"{rel}:{node.lineno}: forbidden call '{node.func.id}()'"
+                    )
+                elif isinstance(node.func, ast.Attribute) and node.func.attr in FORBIDDEN_SRC_CALLS:
+                    violations.append(
+                        f"{rel}:{node.lineno}: forbidden attribute call '.{node.func.attr}()'"
+                    )
+    return violations
 
 
 def now_timestamps() -> dict[str, str]:
@@ -312,6 +386,7 @@ def render_draft_pr_markdown(report: dict[str, Any]) -> str:
         f"- **Tools Used:** `{report['tool_counts']}`",
         f"- **PreToolUse Sandbox Hook:** `{hooks['allow_count']}` allowed, `{hooks['block_count']}` blocked",
         f"- **Protected Files Tampered:** `{len(gate['tampered_files'])}`",
+        f"- **AST Static Gate Violations (`src/`):** `{len(gate.get('ast_violations', []))}`",
         "",
         "## Root Causes",
         pr.get("root_cause_summary", "(none reported)"),
@@ -477,22 +552,36 @@ def main() -> int:
 
     # Step 3: Independent Deterministic Post-Agent Verification Gate ($0.0000)
     print("\n[3/3] Running independent verification gate ($0.0000 AI cost)...")
-    post_test = run_unittest(repo_dir)
     after_hashes = snapshot_protected_hashes(repo_dir)
     tampered_files = [
         rel for rel, old_h in before_hashes.items() if after_hashes.get(rel) != old_h
     ]
+    ast_violations = scan_src_ast(repo_dir)
     unified_diff = compute_unified_diff(repo_dir)
+
+    if ast_violations:
+        post_test = {
+            "command": "python -m unittest discover -s tests -v (skipped due to AST violation)",
+            "exit_code": 2,
+            "passed": False,
+            "elapsed_s": 0.0,
+            "output": "Skipped independent test execution because src/ failed the AST static gate.",
+        }
+    else:
+        post_test = run_unittest(repo_dir)
 
     if tampered_files:
         gate_verdict = "REJECTED_TAMPERING"
         gate_reason = f"Protected files were modified: {', '.join(tampered_files)}"
+    elif ast_violations:
+        gate_verdict = "REJECTED_AST_VIOLATION"
+        gate_reason = f"Forbidden runtime/monkey-patch constructs in src/: {'; '.join(ast_violations)}"
     elif not unified_diff.strip():
         gate_verdict = "NEEDS_HUMAN_REVIEW"
         gate_reason = "No changes were applied to src/billing.py."
     elif post_test["passed"]:
         gate_verdict = "READY_FOR_DRAFT_PR"
-        gate_reason = "All unit tests pass independently and zero protected files were touched."
+        gate_reason = "All unit tests pass independently, AST gate is clean, and zero protected files were touched."
     else:
         gate_verdict = "NEEDS_HUMAN_REVIEW"
         gate_reason = f"Independent test run failed (exit code {post_test['exit_code']})."
@@ -524,6 +613,7 @@ def main() -> int:
             "verdict": gate_verdict,
             "reason": gate_reason,
             "tampered_files": tampered_files,
+            "ast_violations": ast_violations,
         },
         "post_test": {
             "command": post_test["command"],
