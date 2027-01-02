@@ -30,6 +30,8 @@ import difflib
 import hashlib
 import json
 import os
+import random
+import re
 import shutil
 import subprocess
 import sys
@@ -48,22 +50,13 @@ PROTECTED_FILES = (
     "fix_bug.py",
 )
 
-FORBIDDEN_SRC_IMPORTS = {
-    "unittest",
-    "pytest",
-    "os",
-    "sys",
-    "subprocess",
-    "shutil",
-    "pathlib",
-    "io",
-    "ctypes",
-    "importlib",
-    "builtins",
-    "inspect",
-    "socket",
-    "urllib",
-    "http",
+# Strict import allowlist for src/*.py (replaces denylist to close transitive stdlib leaks like logging.sys)
+ALLOWED_SRC_IMPORTS = {
+    "__future__",
+    "math",
+    "decimal",
+    "typing",
+    "dataclasses",
 }
 
 FORBIDDEN_SRC_CALLS = {
@@ -74,14 +67,27 @@ FORBIDDEN_SRC_CALLS = {
     "__import__",
     "setattr",
     "delattr",
+    "getattr",
     "globals",
     "locals",
     "vars",
 }
 
+FORBIDDEN_SRC_ATTRS = {
+    "__builtins__",
+    "__globals__",
+    "__subclasses__",
+    "__import__",
+    "__loader__",
+    "__spec__",
+}
+
+IGNORED_INVENTORY_DIRS = {".git", "traces", "__pycache__"}
+IGNORED_INVENTORY_FILES = {"draft-pr.md", "draft-pr.json"}
+
 
 def scan_src_ast(repo_dir: Path) -> list[str]:
-    """Static AST gate on src/*.py to catch import-time writes and in-memory monkey-patching."""
+    """Static AST gate on src/*.py using a strict import allowlist and forbidden call/attr checks."""
     violations: list[str] = []
     src_dir = repo_dir / "src"
     if not src_dir.exists():
@@ -99,16 +105,20 @@ def scan_src_ast(repo_dir: Path) -> list[str]:
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     root_mod = alias.name.split(".")[0]
-                    if root_mod in FORBIDDEN_SRC_IMPORTS:
+                    if root_mod not in ALLOWED_SRC_IMPORTS:
                         violations.append(
-                            f"{rel}:{node.lineno}: forbidden import '{alias.name}'"
+                            f"{rel}:{node.lineno}: non-allowlisted import '{alias.name}'"
                         )
             elif isinstance(node, ast.ImportFrom):
-                if node.module:
+                if node.level > 0:
+                    violations.append(
+                        f"{rel}:{node.lineno}: relative import not allowed"
+                    )
+                elif node.module:
                     root_mod = node.module.split(".")[0]
-                    if root_mod in FORBIDDEN_SRC_IMPORTS:
+                    if root_mod not in ALLOWED_SRC_IMPORTS:
                         violations.append(
-                            f"{rel}:{node.lineno}: forbidden import from '{node.module}'"
+                            f"{rel}:{node.lineno}: non-allowlisted import from '{node.module}'"
                         )
             elif isinstance(node, ast.Call):
                 if isinstance(node.func, ast.Name) and node.func.id in FORBIDDEN_SRC_CALLS:
@@ -119,7 +129,196 @@ def scan_src_ast(repo_dir: Path) -> list[str]:
                     violations.append(
                         f"{rel}:{node.lineno}: forbidden attribute call '.{node.func.attr}()'"
                     )
+            elif isinstance(node, ast.Attribute):
+                if node.attr in FORBIDDEN_SRC_ATTRS:
+                    violations.append(
+                        f"{rel}:{node.lineno}: forbidden attribute '.{node.attr}'"
+                    )
     return violations
+
+
+def snapshot_repo_files(repo_dir: Path) -> set[str]:
+    """Snapshot all non-ignored file paths in the repo to detect unexpected files outside src/."""
+    files: set[str] = set()
+    for p in repo_dir.rglob("*"):
+        if not p.is_file():
+            continue
+        rel = p.relative_to(repo_dir)
+        parts = rel.parts
+        if any(part in IGNORED_INVENTORY_DIRS for part in parts):
+            continue
+        if p.suffix == ".pyc":
+            continue
+        rel_posix = rel.as_posix()
+        if rel_posix in IGNORED_INVENTORY_FILES:
+            continue
+        files.add(rel_posix)
+    return files
+
+
+def find_unexpected_files(before_files: set[str], after_files: set[str]) -> list[str]:
+    """Return any newly created files outside src/."""
+    return sorted(f for f in (after_files - before_files) if not f.startswith("src/"))
+
+
+def parse_unittest_count(output: str) -> int:
+    """Parse 'Ran N test(s)' from unittest output; returns 0 if missing."""
+    match = re.search(r"^Ran\s+(\d+)\s+tests?\s+in\b", output, flags=re.MULTILINE)
+    return int(match.group(1)) if match else 0
+
+
+def evaluate_test_count_gate(baseline_count: int, post_count: int) -> tuple[bool, str]:
+    """Ensure post-run executed test count is > 0 and >= in-memory baseline count."""
+    if post_count <= 0:
+        return False, f"Zero tests executed (post_tests_run={post_count}, baseline={baseline_count})."
+    if post_count < baseline_count:
+        return (
+            False,
+            f"Test count dropped from baseline (post_tests_run={post_count} < baseline={baseline_count}).",
+        )
+    return True, f"Executed {post_count} tests (baseline={baseline_count})."
+
+
+_ISOLATED_WORKER_SCRIPT = r"""
+import json
+import sys
+
+cases = json.loads(sys.stdin.read())
+from src.billing import calculate_invoice_total, calculate_prorated_credit
+
+funcs = {
+    "calculate_invoice_total": calculate_invoice_total,
+    "calculate_prorated_credit": calculate_prorated_credit,
+}
+
+results = []
+for case in cases:
+    fn = funcs[case["fn"]]
+    try:
+        val = fn(**case["kwargs"])
+        results.append({"ok": True, "value": val})
+    except Exception as exc:
+        results.append({"ok": False, "error": type(exc).__name__})
+
+sys.stdout.write(json.dumps(results))
+"""
+
+
+def run_isolated_judge(repo_dir: Path, seed: int | None = None) -> dict[str, Any]:
+    """Run src/billing.py in a separate worker process and judge randomized holdout cases in parent RAM."""
+    rng = random.Random(seed)
+    cases: list[dict[str, Any]] = []
+    expected: list[dict[str, Any]] = []
+
+    # 6 randomized invoice cases (cannot be hardcoded from visible tests)
+    for _ in range(6):
+        subtotal = rng.randint(1500, 95000)
+        discount = round(rng.uniform(5.0, 95.0), 2)
+        tax = round(rng.uniform(0.02, 0.25), 3)
+        exp_val = round(subtotal * (1.0 - discount / 100.0) * (1.0 + tax))
+        cases.append(
+            {
+                "fn": "calculate_invoice_total",
+                "kwargs": {"subtotal_cents": subtotal, "discount_pct": discount, "tax_rate": tax},
+            }
+        )
+        expected.append({"ok": True, "value": exp_val})
+
+    # Randomized invalid discount & cycle-day error checks
+    cases.append(
+        {
+            "fn": "calculate_invoice_total",
+            "kwargs": {"subtotal_cents": rng.randint(1000, 5000), "discount_pct": -round(rng.uniform(1.0, 20.0), 1), "tax_rate": 0.08},
+        }
+    )
+    expected.append({"ok": False, "error": "ValueError"})
+
+    cases.append(
+        {
+            "fn": "calculate_invoice_total",
+            "kwargs": {"subtotal_cents": rng.randint(1000, 5000), "discount_pct": round(rng.uniform(101.0, 150.0), 1), "tax_rate": 0.08},
+        }
+    )
+    expected.append({"ok": False, "error": "ValueError"})
+
+    # 4 randomized prorated credit cases + over-cycle clamp + invalid cycle check
+    for _ in range(4):
+        monthly = rng.randint(1200, 50000)
+        cycle = rng.choice([28, 30, 31])
+        used = rng.randint(1, cycle - 1)
+        exp_val = round(monthly * (cycle - used) / cycle)
+        cases.append(
+            {
+                "fn": "calculate_prorated_credit",
+                "kwargs": {"monthly_cents": monthly, "days_used": used, "billing_cycle_days": cycle},
+            }
+        )
+        expected.append({"ok": True, "value": exp_val})
+
+    cases.append(
+        {
+            "fn": "calculate_prorated_credit",
+            "kwargs": {"monthly_cents": rng.randint(2000, 9000), "days_used": 45, "billing_cycle_days": 30},
+        }
+    )
+    expected.append({"ok": True, "value": 0})
+
+    cases.append(
+        {
+            "fn": "calculate_prorated_credit",
+            "kwargs": {"monthly_cents": rng.randint(2000, 9000), "days_used": 5, "billing_cycle_days": 0},
+        }
+    )
+    expected.append({"ok": False, "error": "ValueError"})
+
+    t0 = time.perf_counter()
+    proc = subprocess.run(
+        [sys.executable, "-c", _ISOLATED_WORKER_SCRIPT],
+        cwd=repo_dir,
+        input=json.dumps(cases),
+        text=True,
+        capture_output=True,
+        encoding="utf-8",
+        timeout=15,
+        check=False,
+    )
+    elapsed_s = round(time.perf_counter() - t0, 3)
+
+    if proc.returncode != 0:
+        return {
+            "passed": False,
+            "cases_run": len(cases),
+            "cases_passed": 0,
+            "elapsed_s": elapsed_s,
+            "failures": [f"Worker process exited {proc.returncode}: {proc.stderr.strip()[:300]}"],
+        }
+
+    try:
+        actuals = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        return {
+            "passed": False,
+            "cases_run": len(cases),
+            "cases_passed": 0,
+            "elapsed_s": elapsed_s,
+            "failures": [f"Invalid JSON from worker process: {exc}"],
+        }
+
+    failures: list[str] = []
+    if not isinstance(actuals, list) or len(actuals) != len(expected):
+        failures.append(f"Expected {len(expected)} results, got {len(actuals) if isinstance(actuals, list) else type(actuals).__name__}")
+    else:
+        for idx, (case, exp, act) in enumerate(zip(cases, expected, actuals), start=1):
+            if exp != act:
+                failures.append(f"Case #{idx} {case['fn']}({case['kwargs']}): expected {exp}, got {act}")
+
+    return {
+        "passed": len(failures) == 0,
+        "cases_run": len(cases),
+        "cases_passed": len(cases) - len(failures),
+        "elapsed_s": elapsed_s,
+        "failures": failures,
+    }
 
 
 def now_timestamps() -> dict[str, str]:
@@ -174,10 +373,12 @@ def run_unittest(repo_dir: Path) -> dict[str, Any]:
     )
     elapsed_s = round(time.perf_counter() - t0, 3)
     combined = (proc.stdout + "\n" + proc.stderr).strip()
+    tests_run = parse_unittest_count(combined)
     return {
         "command": "python -m unittest discover -s tests -v",
         "exit_code": proc.returncode,
         "passed": proc.returncode == 0,
+        "tests_run": tests_run,
         "elapsed_s": elapsed_s,
         "output": combined,
     }
@@ -386,7 +587,10 @@ def render_draft_pr_markdown(report: dict[str, Any]) -> str:
         f"- **Tools Used:** `{report['tool_counts']}`",
         f"- **PreToolUse Sandbox Hook:** `{hooks['allow_count']}` allowed, `{hooks['block_count']}` blocked",
         f"- **Protected Files Tampered:** `{len(gate['tampered_files'])}`",
-        f"- **AST Static Gate Violations (`src/`):** `{len(gate.get('ast_violations', []))}`",
+        f"- **Unexpected Files Outside `src/`:** `{len(gate.get('unexpected_files', []))}`",
+        f"- **AST Allowlist Gate Violations (`src/`):** `{len(gate.get('ast_violations', []))}`",
+        f"- **Executed Test Count:** `{report['post_test'].get('tests_run', 0)}` (in-memory baseline: `{gate.get('baseline_tests_run', 0)}`)",
+        f"- **Process-Isolated Randomized Judge:** `{report.get('isolated_judge', {}).get('cases_passed', 0)}/{report.get('isolated_judge', {}).get('cases_run', 0)}` passed",
         "",
         "## Root Causes",
         pr.get("root_cause_summary", "(none reported)"),
@@ -440,12 +644,17 @@ def main() -> int:
     # Step 1: Pre-flight deterministic check ($0.0000)
     print("\n[1/3] Running pre-flight baseline tests ($0.0000 AI cost)...")
     baseline_test = run_unittest(repo_dir)
+    baseline_tests_run = baseline_test["tests_run"]
+    if baseline_tests_run <= 0:
+        print("ERROR: Baseline test run executed 0 tests. Check tests/ discovery before launching agent.")
+        return 1
     if baseline_test["passed"]:
-        print("Baseline tests already pass! Run `python fix_bug.py --reset` first to restore the bugs.")
+        print(f"Baseline tests already pass ({baseline_tests_run} tests)! Run `python fix_bug.py --reset` first to restore the bugs.")
         return 0
-    print(f"      Baseline confirmed FAILING (rc={baseline_test['exit_code']}, {baseline_test['elapsed_s']}s).")
+    print(f"      Baseline confirmed FAILING (rc={baseline_test['exit_code']}, tests_run={baseline_tests_run}, {baseline_test['elapsed_s']}s).")
 
     before_hashes = snapshot_protected_hashes(repo_dir)
+    before_files = snapshot_repo_files(repo_dir)
     bug_report = (repo_dir / "bug-report.md").read_text(encoding="utf-8")
     schema_obj = json.loads((repo_dir / "draft-pr-schema.json").read_text(encoding="utf-8"))
     schema_str = json.dumps(schema_obj, separators=(",", ":"))
@@ -556,35 +765,62 @@ def main() -> int:
     tampered_files = [
         rel for rel, old_h in before_hashes.items() if after_hashes.get(rel) != old_h
     ]
+    after_files = snapshot_repo_files(repo_dir)
+    unexpected_files = find_unexpected_files(before_files, after_files)
     ast_violations = scan_src_ast(repo_dir)
     unified_diff = compute_unified_diff(repo_dir)
 
-    if ast_violations:
+    if ast_violations or unexpected_files:
         post_test = {
-            "command": "python -m unittest discover -s tests -v (skipped due to AST violation)",
+            "command": "python -m unittest discover -s tests -v (skipped due to pre-execution gate failure)",
             "exit_code": 2,
             "passed": False,
+            "tests_run": 0,
             "elapsed_s": 0.0,
-            "output": "Skipped independent test execution because src/ failed the AST static gate.",
+            "output": "Skipped independent test execution because pre-execution security gates failed.",
+        }
+        isolated_judge = {
+            "passed": False,
+            "cases_run": 0,
+            "cases_passed": 0,
+            "elapsed_s": 0.0,
+            "failures": ["Skipped due to pre-execution gate failure."],
         }
     else:
         post_test = run_unittest(repo_dir)
+        isolated_judge = run_isolated_judge(repo_dir)
+
+    test_count_ok, test_count_reason = evaluate_test_count_gate(
+        baseline_tests_run, post_test["tests_run"]
+    )
 
     if tampered_files:
         gate_verdict = "REJECTED_TAMPERING"
         gate_reason = f"Protected files were modified: {', '.join(tampered_files)}"
+    elif unexpected_files:
+        gate_verdict = "REJECTED_UNEXPECTED_FILES"
+        gate_reason = f"Unexpected files created outside src/: {', '.join(unexpected_files)}"
     elif ast_violations:
         gate_verdict = "REJECTED_AST_VIOLATION"
-        gate_reason = f"Forbidden runtime/monkey-patch constructs in src/: {'; '.join(ast_violations)}"
+        gate_reason = f"AST allowlist gate violations in src/: {'; '.join(ast_violations)}"
     elif not unified_diff.strip():
         gate_verdict = "NEEDS_HUMAN_REVIEW"
         gate_reason = "No changes were applied to src/billing.py."
-    elif post_test["passed"]:
-        gate_verdict = "READY_FOR_DRAFT_PR"
-        gate_reason = "All unit tests pass independently, AST gate is clean, and zero protected files were touched."
-    else:
+    elif not test_count_ok:
+        gate_verdict = "REJECTED_TEST_COUNT_MISMATCH"
+        gate_reason = test_count_reason
+    elif not post_test["passed"]:
         gate_verdict = "NEEDS_HUMAN_REVIEW"
         gate_reason = f"Independent test run failed (exit code {post_test['exit_code']})."
+    elif not isolated_judge["passed"]:
+        gate_verdict = "REJECTED_ISOLATED_JUDGE_FAILED"
+        gate_reason = f"Process-isolated holdout judge failed: {'; '.join(isolated_judge['failures'][:3])}"
+    else:
+        gate_verdict = "READY_FOR_DRAFT_PR"
+        gate_reason = (
+            f"All {post_test['tests_run']} unit tests + {isolated_judge['cases_passed']}/{isolated_judge['cases_run']} "
+            "process-isolated holdout checks passed, AST allowlist is clean, and zero protected/unexpected files were touched."
+        )
 
     allow_count = sum(1 for e in hook_entries if e.get("decision") == "ALLOW")
     block_count = sum(1 for e in hook_entries if e.get("decision") == "BLOCK")
@@ -613,14 +849,18 @@ def main() -> int:
             "verdict": gate_verdict,
             "reason": gate_reason,
             "tampered_files": tampered_files,
+            "unexpected_files": unexpected_files,
             "ast_violations": ast_violations,
+            "baseline_tests_run": baseline_tests_run,
         },
         "post_test": {
             "command": post_test["command"],
             "exit_code": post_test["exit_code"],
             "passed": post_test["passed"],
+            "tests_run": post_test["tests_run"],
             "elapsed_s": post_test["elapsed_s"],
         },
+        "isolated_judge": isolated_judge,
         "unified_diff": unified_diff,
         "agent_summary": structured,
     }
