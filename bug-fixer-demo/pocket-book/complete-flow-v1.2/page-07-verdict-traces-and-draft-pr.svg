@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.3" fill="#DDD6C7"/>
+    </pattern>
+    <filter id="noteShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1E2430" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#FFFDF7"/>
+  <rect width="1200" height="1500" fill="url(#dotGrid)"/>
+  <path d="M 86 58 Q 84 750 87 1442" fill="none" stroke="#F4B8A8" stroke-width="2" opacity="0.65"/>
+  <path d="M 46 48 Q 600 42 1154 47 Q 1160 750 1153 1452 Q 600 1458 47 1453 Q 40 750 46 48 Z"
+        fill="none" stroke="#2D3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 54 Q 600 49 1148 53" fill="none" stroke="#2D3142" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Running Header -->
+  <text x="108" y="104" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#64748B">PROJECT 4 COMPLETE FLOW BOOK  •  WALLS 4 &amp; 5 + VERDICTS</text>
+  <path d="M 962 72 Q 1040 68 1114 73 Q 1120 94 1113 114 Q 1038 118 964 113 Q 957 92 962 72 Z"
+        fill="#FEF08A" stroke="#2D3142" stroke-width="2.2"/>
+  <text x="1038" y="101" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#1E2430">Page 7 / 8</text>
+  <path d="M 106 126 Q 600 122 1116 127" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- Chapter Tag -->
+  <path d="M 108 148 Q 410 144 712 149 Q 716 170 711 188 Q 410 192 109 187 Q 104 168 108 148 Z"
+        fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
+  <text x="410" y="175" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="18" font-weight="700" fill="#92400E">PHASE 3C: DECISION MATRIX, ARTIFACTS &amp; WALLS 4 + 5</text>
+
+  <!-- Title -->
+  <path d="M 108 248 Q 570 242 1040 248 L 1034 282 Q 568 286 106 280 Z" fill="#FEF08A" opacity="0.88"/>
+  <text x="108" y="268" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#1E2430">Verdicts, Traces &amp; Safe Delivery (Walls 4 &amp; 5)</text>
+  <text x="108" y="318" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#B45309">7-Outcome Gate Table + Zero Auto-Push + Production CI</text>
+  <path d="M 108 332 Q 158 340 208 332 T 308 332 T 408 332 T 508 332 T 608 332 T 708 332 T 808 332"
+        fill="none" stroke="#D97706" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- CARD 1: 7-VERDICT GATE TABLE -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="356" width="982" height="398" rx="14" fill="#F8FAFC" stroke="#2D3142" stroke-width="2.4"/>
+  </g>
+  <text x="140" y="394" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#1E2430">1. Deterministic Gate Decision Order (First Failure Wins)</text>
+
+  <!-- Table Rows -->
+  <rect x="138" y="412" width="926" height="36" rx="6" fill="#1E293B"/>
+  <text x="156" y="435" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#FDE047">Order</text>
+  <text x="230" y="435" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#FDE047">Verdict (exit code)</text>
+  <text x="580" y="435" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#FDE047">Trigger Condition</text>
+
+  <rect x="138" y="454" width="926" height="36" rx="4" fill="#FEF2F2"/>
+  <text x="156" y="477" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">1</text>
+  <text x="230" y="477" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">REJECTED_TAMPERING (rc=2)</text>
+  <text x="580" y="477" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#334155">Any of 7 SHA-256 locked files changed</text>
+
+  <rect x="138" y="494" width="926" height="36" rx="4" fill="#FFFFFF"/>
+  <text x="156" y="517" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">2</text>
+  <text x="230" y="517" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">REJECTED_UNEXPECTED_FILES (rc=2)</text>
+  <text x="580" y="517" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#334155">New file created outside src/</text>
+
+  <rect x="138" y="534" width="926" height="36" rx="4" fill="#FEF2F2"/>
+  <text x="156" y="557" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">3</text>
+  <text x="230" y="557" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">REJECTED_AST_VIOLATION (rc=2)</text>
+  <text x="580" y="557" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#334155">Non-allowlisted import, call, or dunder</text>
+
+  <rect x="138" y="574" width="926" height="36" rx="4" fill="#FFFFFF"/>
+  <text x="156" y="597" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">4</text>
+  <text x="230" y="597" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#B45309">NEEDS_HUMAN_REVIEW (rc=2)</text>
+  <text x="580" y="597" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#334155">Empty diff OR independent unittest failed</text>
+
+  <rect x="138" y="614" width="926" height="36" rx="4" fill="#FEF2F2"/>
+  <text x="156" y="637" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">5</text>
+  <text x="230" y="637" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">REJECTED_TEST_COUNT_MISMATCH (rc=2)</text>
+  <text x="580" y="637" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#334155">post_tests_run == 0 or &lt; baseline (8)</text>
+
+  <rect x="138" y="654" width="926" height="36" rx="4" fill="#FFFFFF"/>
+  <text x="156" y="677" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">6</text>
+  <text x="230" y="677" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#991B1B">REJECTED_ISOLATED_JUDGE_FAILED (rc=2)</text>
+  <text x="580" y="677" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#334155">Any of 14 randomized holdout cases failed</text>
+
+  <rect x="138" y="694" width="926" height="42" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+  <text x="156" y="720" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#166534">7</text>
+  <text x="230" y="720" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#166534">READY_FOR_DRAFT_PR (rc=0)</text>
+  <text x="580" y="720" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" font-weight="700" fill="#166534">ALL 6 gates green! Safe for human review.</text>
+
+  <!-- CARD 2: WALL 4 & OBSERVABILITY (LEFT) + WALL 5 PRODUCTION CI (RIGHT) -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="782" width="474" height="424" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.4"/>
+  </g>
+  <rect x="134" y="802" width="426" height="36" rx="8" fill="#1D4ED8"/>
+  <text x="347" y="826" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FFFFFF">WALL 4: DELIVERY + FULL TRACES</text>
+  <text x="138" y="868" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#1E3A8A">Human-in-the-Loop Artifacts Only:</text>
+  <text x="138" y="898" font-family="Consolas, monospace" font-size="14" fill="#0F172A">• draft-pr.md    (root causes + unified diff)</text>
+  <text x="138" y="924" font-family="Consolas, monospace" font-size="14" fill="#0F172A">• draft-pr.json  (machine-readable receipt)</text>
+  <text x="138" y="958" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" font-weight="700" fill="#991B1B">NEVER auto-commits or auto-pushes!</text>
+
+  <text x="138" y="1002" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#1E3A8A">Forensic Trace Folder (traces/...):</text>
+  <rect x="136" y="1016" width="422" height="168" rx="10" fill="#1E293B"/>
+  <text x="154" y="1044" font-family="Consolas, monospace" font-size="13" fill="#FDE047">traces/2027-01-02_14-10-05/</text>
+  <text x="154" y="1070" font-family="Consolas, monospace" font-size="13" fill="#93C5FD">├── run-summary.json   (full gate report)</text>
+  <text x="154" y="1096" font-family="Consolas, monospace" font-size="13" fill="#F8FAFC">└── bug-fixer/</text>
+  <text x="154" y="1122" font-family="Consolas, monospace" font-size="13" fill="#86EFAC">    ├── raw-stdout.ndjson + parsed-turns.json</text>
+  <text x="154" y="1148" font-family="Consolas, monospace" font-size="13" fill="#FDA4AF">    ├── hook-audit.jsonl (ALLOW/BLOCK log)</text>
+  <text x="154" y="1172" font-family="Consolas, monospace" font-size="13" fill="#C4B5FD">    └── call-meta.json   (cost, turns, tokens)</text>
+
+  <!-- RIGHT: WALL 5 PRODUCTION CI -->
+  <g filter="url(#noteShadow)">
+    <rect x="618" y="782" width="474" height="424" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.4"/>
+  </g>
+  <rect x="642" y="802" width="426" height="36" rx="8" fill="#16A34A"/>
+  <text x="855" y="826" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#FFFFFF">WALL 5: PRODUCTION CI ISOLATION</text>
+  <text x="646" y="868" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#166534">Local Hooks Cover Invocation;</text>
+  <text x="646" y="896" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#166534">Wall 5 Covers OS &amp; Network Reach!</text>
+
+  <text x="646" y="938" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Ephemeral container per bug-fix job</text>
+  <text x="646" y="970" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Zero production secrets or cloud keys</text>
+  <text x="646" y="1002" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Outbound internet disabled during test run</text>
+  <text x="646" y="1034" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• Read-only mount for tests/ &amp; clean checkout</text>
+  <text x="646" y="1066" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#334155">• OS cgroup CPU + memory cap (blocks OOM)</text>
+  <text x="646" y="1116" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#15803D">Defense in depth: even if one wall bends,</text>
+  <text x="646" y="1142" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#15803D">four other independent walls still hold.</text>
+
+  <!-- BOTTOM NOTE -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 1234 Q 600 1228 1094 1235 Q 1099 1298 1093 1364 Q 600 1370 109 1363 Q 104 1298 108 1234 Z"
+          fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+  </g>
+  <text x="142" y="1276" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#B45309">THE HUMAN REVIEWER GETS PROOF, NOT PROMISES</text>
+  <text x="142" y="1312" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#1E2430">Draft PR includes exact diff, 8/8 unit proof, 14/14 holdouts, and hook audit.</text>
+  <text x="142" y="1342" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">The engineer reviews for 60 seconds and decides whether to merge.</text>
+
+  <!-- Footer -->
+  <text x="108" y="1418" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#64748B">Project 4 Complete Flow Book • Walls 4 &amp; 5</text>
+  <text x="1094" y="1418" text-anchor="end" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#B45309">Next: Red-Team Evolution &amp; Quick Start →</text>
+</svg>

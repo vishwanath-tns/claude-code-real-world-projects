@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.3" fill="#DDD6C7"/>
+    </pattern>
+    <filter id="noteShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1E2430" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#FFFDF7"/>
+  <rect width="1200" height="1500" fill="url(#dotGrid)"/>
+  <path d="M 86 58 Q 84 750 87 1442" fill="none" stroke="#F4B8A8" stroke-width="2" opacity="0.65"/>
+  <path d="M 46 48 Q 600 42 1154 47 Q 1160 750 1153 1452 Q 600 1458 47 1453 Q 40 750 46 48 Z"
+        fill="none" stroke="#2D3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 54 Q 600 49 1148 53" fill="none" stroke="#2D3142" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Running Header -->
+  <text x="108" y="104" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#64748B">PROJECT 4 COMPLETE FLOW BOOK  •  PHASE 3A (STATIC GATES)</text>
+  <path d="M 962 72 Q 1040 68 1114 73 Q 1120 94 1113 114 Q 1038 118 964 113 Q 957 92 962 72 Z"
+        fill="#FEF08A" stroke="#2D3142" stroke-width="2.2"/>
+  <text x="1038" y="101" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#1E2430">Page 5 / 8</text>
+  <path d="M 106 126 Q 600 122 1116 127" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- Chapter Tag -->
+  <path d="M 108 148 Q 420 144 732 149 Q 736 170 731 188 Q 420 192 109 187 Q 104 168 108 148 Z"
+        fill="#F3E8FF" stroke="#7C3AED" stroke-width="2.2"/>
+  <text x="420" y="175" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="18" font-weight="700" fill="#5B21B6">NEVER RUN UNTRUSTED AGENT CODE BEFORE STATIC CHECKS!</text>
+
+  <!-- Title -->
+  <path d="M 108 248 Q 570 242 1040 248 L 1034 282 Q 568 286 106 280 Z" fill="#FEF08A" opacity="0.88"/>
+  <text x="108" y="268" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#1E2430">Phase 3A: Pre-Execution Security Gates</text>
+  <text x="108" y="318" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#6D28D9">Three Zero-Execution Integrity Checks (v1.2 Hardening)</text>
+  <path d="M 108 332 Q 158 340 208 332 T 308 332 T 408 332 T 508 332 T 608 332 T 708 332 T 808 332"
+        fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- GATE 1: SHA-256 -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="358" width="982" height="154" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.4"/>
+  </g>
+  <circle cx="152" cy="402" r="22" fill="#1D4ED8"/>
+  <text x="152" y="409" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="190" y="406" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#1E3A8A">SHA-256 Protected File Check</text>
+  <rect x="748" y="378" width="320" height="32" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="908" y="399" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#991B1B">FAIL -> REJECTED_TAMPERING</text>
+  <text x="190" y="440" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Re-hashes all 7 locked files and compares against before_hashes in parent RAM.</text>
+  <text x="190" y="472" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Even if a hook were somehow bypassed, any byte change in tests/ or hooks fails hard.</text>
+
+  <line x1="600" y1="516" x2="600" y2="542" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)"/>
+
+  <!-- GATE 2: FILE INVENTORY -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="548" width="982" height="164" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.4"/>
+  </g>
+  <circle cx="152" cy="592" r="22" fill="#16A34A"/>
+  <text x="152" y="599" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="190" y="596" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#166534">Before / After Repo File Inventory (Credit: @VyomKulsh26)</text>
+  <rect x="708" y="612" width="360" height="32" rx="7" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="888" y="633" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#991B1B">FAIL -> REJECTED_UNEXPECTED_FILES</text>
+  <text x="190" y="632" font-family="Consolas, monospace" font-size="14" fill="#0F172A">find_unexpected_files(before_files, after_files)</text>
+  <text x="190" y="668" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Flags ANY newly created file outside src/ (catches stray helpers, scripts, or fake tests).</text>
+  <text x="190" y="696" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="16" fill="#475569">• Ignores only .git/, traces/, __pycache__/, draft-pr.md, and draft-pr.json.</text>
+
+  <line x1="600" y1="716" x2="600" y2="742" stroke="#7C3AED" stroke-width="3" marker-end="url(#arrowPurple)"/>
+
+  <!-- GATE 3: STRICT AST ALLOWLIST -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="748" width="982" height="456" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.6"/>
+  </g>
+  <circle cx="152" cy="792" r="22" fill="#7C3AED"/>
+  <text x="152" y="799" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="190" y="796" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#5B21B6">Strict AST Import Allowlist on src/*.py (Credit: @Exori_AI)</text>
+
+  <!-- Why Denylists Fail Callout -->
+  <rect x="138" y="822" width="926" height="92" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/>
+  <text x="158" y="852" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#991B1B">The Real 2-Line Bypass That Broke v1.1 Denylist (@Exori_AI):</text>
+  <text x="158" y="882" font-family="Consolas, monospace" font-size="14" fill="#0F172A">import logging; logging.sys.modules["unittest"]...  # logging re-exports sys!</text>
+  <text x="158" y="904" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="15" fill="#7F1D1D">Lesson: Python import blocklists ALWAYS have one more transitive back door!</text>
+
+  <!-- 3 AST Rules Columns -->
+  <rect x="138" y="932" width="292" height="248" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <rect x="152" y="946" width="264" height="28" rx="6" fill="#DCFCE7"/>
+  <text x="284" y="965" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#166534">ALLOWED IMPORTS ONLY</text>
+  <text x="156" y="1000" font-family="Consolas, monospace" font-size="15" fill="#166534">✓ __future__</text>
+  <text x="156" y="1028" font-family="Consolas, monospace" font-size="15" fill="#166534">✓ math</text>
+  <text x="156" y="1056" font-family="Consolas, monospace" font-size="15" fill="#166534">✓ decimal</text>
+  <text x="156" y="1084" font-family="Consolas, monospace" font-size="15" fill="#166534">✓ typing</text>
+  <text x="156" y="1112" font-family="Consolas, monospace" font-size="15" fill="#166534">✓ dataclasses</text>
+  <text x="156" y="1156" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#991B1B">Everything else = BLOCKED</text>
+
+  <rect x="454" y="932" width="294" height="248" rx="10" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
+  <rect x="468" y="946" width="266" height="28" rx="6" fill="#FEE2E2"/>
+  <text x="601" y="965" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#991B1B">BLOCKED BUILTIN CALLS</text>
+  <text x="472" y="1000" font-family="Consolas, monospace" font-size="14" fill="#991B1B">✗ open, exec, eval</text>
+  <text x="472" y="1028" font-family="Consolas, monospace" font-size="14" fill="#991B1B">✗ compile, __import__</text>
+  <text x="472" y="1056" font-family="Consolas, monospace" font-size="14" fill="#991B1B">✗ getattr, setattr</text>
+  <text x="472" y="1084" font-family="Consolas, monospace" font-size="14" fill="#991B1B">✗ delattr</text>
+  <text x="472" y="1112" font-family="Consolas, monospace" font-size="14" fill="#991B1B">✗ globals, locals, vars</text>
+  <text x="472" y="1156" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#475569">Stops dynamic reflection</text>
+
+  <rect x="772" y="932" width="292" height="248" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2"/>
+  <rect x="786" y="946" width="264" height="28" rx="6" fill="#F3E8FF"/>
+  <text x="918" y="965" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#5B21B6">BLOCKED DUNDER ATTRS</text>
+  <text x="790" y="1000" font-family="Consolas, monospace" font-size="14" fill="#5B21B6">✗ .__builtins__</text>
+  <text x="790" y="1028" font-family="Consolas, monospace" font-size="14" fill="#5B21B6">✗ .__globals__</text>
+  <text x="790" y="1056" font-family="Consolas, monospace" font-size="14" fill="#5B21B6">✗ .__subclasses__</text>
+  <text x="790" y="1084" font-family="Consolas, monospace" font-size="14" fill="#5B21B6">✗ .__import__</text>
+  <text x="790" y="1112" font-family="Consolas, monospace" font-size="14" fill="#5B21B6">✗ .__loader__ / .__spec__</text>
+  <text x="790" y="1156" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="14" fill="#475569">Stops Python sandbox escapes</text>
+
+  <!-- BOTTOM NOTE -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 1232 Q 600 1226 1094 1233 Q 1099 1298 1093 1364 Q 600 1370 109 1363 Q 104 1298 108 1232 Z"
+          fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+  </g>
+  <text x="142" y="1274" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#B45309">FAIL-CLOSED DESIGN: SKIP EXECUTION ON ANY STATIC VIOLATION</text>
+  <text x="142" y="1310" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="18" fill="#1E2430">If AST or file inventory fails, fix_bug.py NEVER imports or runs src/billing.py at all.</text>
+  <text x="142" y="1340" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">Only clean, allowlisted code earns the right to enter Phase 3B execution!</text>
+
+  <!-- Footer -->
+  <text x="108" y="1418" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#64748B">Project 4 Complete Flow Book • Phase 3A</text>
+  <text x="1094" y="1418" text-anchor="end" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#6D28D9">Next: Phase 3B Independent Tests &amp; Isolated Judge →</text>
+</svg>

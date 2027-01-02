@@ -90,3 +90,10 @@ Outputs:
 python fix_bug.py --reset
 ```
 Restores `src/billing.py` from `fixtures/billing_buggy.py` so you can re-run experiments cleanly.
+
+---
+
+## Changelog & Complete Flow Book
+
+- **Changelog:** See [CHANGELOG.md](CHANGELOG.md) for release history (`v1.0.0` -> `v1.1.0` -> `v1.2.0`) and community security hardening credits.
+- **8-Page Complete Flow Book (v1.2):** See [pocket-book/complete-flow-v1.2/](pocket-book/complete-flow-v1.2/) (8 SVGs, 8 PNGs, and [Project-4-Complete-Flow-Book-v1.2.pdf](pocket-book/complete-flow-v1.2/Project-4-Complete-Flow-Book-v1.2.pdf)).

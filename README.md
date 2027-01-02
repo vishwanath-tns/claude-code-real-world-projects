@@ -49,3 +49,9 @@ Then open any completed project folder and follow its detailed step-by-step READ
 - [Project 2 — Support Ticket Triage & Refund Check](support-triage-demo/README.md)
 - [Project 3 — Automated PR Code Review](pr-review-demo/README.md)
 - [Project 4 — Automated Bug Fixer (Draft PR)](bug-fixer-demo/README.md)
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for version history and security hardening releases (including [Project 4's changelog](bug-fixer-demo/CHANGELOG.md)).

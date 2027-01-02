@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500">
+  <defs>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="1.3" fill="#DDD6C7"/>
+    </pattern>
+    <filter id="noteShadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#1E2430" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="1500" fill="#FFFDF7"/>
+  <rect width="1200" height="1500" fill="url(#dotGrid)"/>
+  <path d="M 86 58 Q 84 750 87 1442" fill="none" stroke="#F4B8A8" stroke-width="2" opacity="0.65"/>
+  <path d="M 46 48 Q 600 42 1154 47 Q 1160 750 1153 1452 Q 600 1458 47 1453 Q 40 750 46 48 Z"
+        fill="none" stroke="#2D3142" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 52 54 Q 600 49 1148 53" fill="none" stroke="#2D3142" stroke-width="1.2" opacity="0.35"/>
+
+  <!-- Running Header -->
+  <text x="108" y="104" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#64748B">PROJECT 4 COMPLETE FLOW BOOK  •  PHASE 1 ($0.0000 AI COST)</text>
+  <path d="M 962 72 Q 1040 68 1114 73 Q 1120 94 1113 114 Q 1038 118 964 113 Q 957 92 962 72 Z"
+        fill="#FEF08A" stroke="#2D3142" stroke-width="2.2"/>
+  <text x="1038" y="101" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="20" font-weight="700" fill="#1E2430">Page 2 / 8</text>
+  <path d="M 106 126 Q 600 122 1116 127" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8,6"/>
+
+  <!-- Chapter Tag -->
+  <path d="M 108 148 Q 390 144 672 149 Q 676 170 671 188 Q 390 192 109 187 Q 104 168 108 148 Z"
+        fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.2"/>
+  <text x="390" y="175" text-anchor="middle" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="18" font-weight="700" fill="#1E3A8A">STEP 1: LOCK THE EVIDENCE BEFORE CALLING CLAUDE</text>
+
+  <!-- Title -->
+  <path d="M 108 248 Q 570 242 1020 248 L 1014 282 Q 568 286 106 280 Z" fill="#FEF08A" opacity="0.88"/>
+  <text x="108" y="268" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="34" font-weight="700" fill="#1E2430">Phase 1: Pre-Flight &amp; Integrity Snapshots</text>
+  <text x="108" y="318" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="21" font-weight="700" fill="#1D4ED8">Four Deterministic Checks in Parent RAM ($0.0000 Cost)</text>
+  <path d="M 108 332 Q 158 340 208 332 T 308 332 T 408 332 T 508 332 T 608 332 T 708 332 T 808 332"
+        fill="none" stroke="#1D4ED8" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- STEP 1A -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="360" width="982" height="170" rx="14" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.4"/>
+  </g>
+  <circle cx="152" cy="404" r="22" fill="#1D4ED8"/>
+  <text x="152" y="411" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="190" y="408" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#1E3A8A">Confirm Baseline Tests Actually Fail + Save Count in RAM</text>
+  <text x="190" y="442" font-family="Consolas, monospace" font-size="15" fill="#0F172A">run_unittest(repo_dir)  ->  python -m unittest discover -s tests -v</text>
+  <text x="190" y="472" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• If 0 tests discovered -> exit 1 immediately (broken discovery).</text>
+  <text x="190" y="502" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• If tests already pass -> exit 0 (use --reset first).</text>
+  <rect x="780" y="432" width="286" height="78" rx="10" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8"/>
+  <text x="923" y="460" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#1D4ED8">Stored in Parent RAM:</text>
+  <text x="923" y="488" text-anchor="middle" font-family="Consolas, monospace" font-size="16" font-weight="700" fill="#0F172A">baseline_tests_run = 8</text>
+
+  <line x1="600" y1="534" x2="600" y2="560" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <!-- STEP 1B -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="566" width="982" height="196" rx="14" fill="#FEF2F2" stroke="#DC2626" stroke-width="2.4"/>
+  </g>
+  <circle cx="152" cy="610" r="22" fill="#DC2626"/>
+  <text x="152" y="617" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="190" y="614" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#991B1B">Snapshot SHA-256 Hashes of All 7 Protected Files</text>
+  <text x="190" y="646" font-family="Consolas, monospace" font-size="15" fill="#0F172A">before_hashes = snapshot_protected_hashes(repo_dir)</text>
+  <rect x="190" y="662" width="876" height="82" rx="10" fill="#1E293B"/>
+  <text x="210" y="692" font-family="Consolas, monospace" font-size="14" fill="#FDA4AF">tests/test_billing.py   •  .claude/settings.json   •  .claude/hooks/sandbox_guard.py</text>
+  <text x="210" y="722" font-family="Consolas, monospace" font-size="14" fill="#FDE047">CLAUDE.md  •  fixtures/billing_buggy.py  •  draft-pr-schema.json  •  fix_bug.py</text>
+
+  <line x1="600" y1="766" x2="600" y2="792" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <!-- STEP 1C -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="798" width="982" height="170" rx="14" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2.4"/>
+  </g>
+  <circle cx="152" cy="842" r="22" fill="#7C3AED"/>
+  <text x="152" y="849" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#FFFFFF">3</text>
+  <text x="190" y="846" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#5B21B6">Snapshot Full Repository File Inventory (v1.2)</text>
+  <text x="190" y="878" font-family="Consolas, monospace" font-size="15" fill="#0F172A">before_files = snapshot_repo_files(repo_dir)</text>
+  <text x="190" y="910" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Records every non-ignored file path before the agent starts.</text>
+  <text x="190" y="940" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Catches sneaky extra files dropped outside src/ (like a rogue helper or fake test).</text>
+
+  <line x1="600" y1="972" x2="600" y2="998" stroke="#1D4ED8" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+  <!-- STEP 1D -->
+  <g filter="url(#noteShadow)">
+    <rect x="110" y="1004" width="982" height="190" rx="14" fill="#F0FDF4" stroke="#16A34A" stroke-width="2.4"/>
+  </g>
+  <circle cx="152" cy="1048" r="22" fill="#16A34A"/>
+  <text x="152" y="1055" text-anchor="middle" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="190" y="1052" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="22" font-weight="700" fill="#166534">Assemble Focused Prompt + Create Trace Directory</text>
+  <text x="190" y="1086" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Injects bug-report.md + exact failing unittest output directly into prompt.</text>
+  <text x="190" y="1116" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Loads flat draft-pr-schema.json (6 string keys: pr_title, root_cause_summary, ...).</text>
+  <text x="190" y="1146" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">• Creates traces/YYYY-MM-DD_HH-MM-SS/bug-fixer/ and sets BUGFIX_HOOK_LOG env var.</text>
+  <text x="190" y="1176" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#15803D">Zero API keys in code — Claude CLI uses your local login or ANTHROPIC_API_KEY.</text>
+
+  <!-- BOTTOM NOTE -->
+  <g filter="url(#noteShadow)">
+    <path d="M 108 1226 Q 600 1220 1094 1227 Q 1099 1294 1093 1362 Q 600 1368 109 1361 Q 104 1294 108 1226 Z"
+          fill="#FFFBEB" stroke="#D97706" stroke-width="2.6"/>
+  </g>
+  <text x="142" y="1268" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#B45309">WHY PARENT-RAM SNAPSHOTS BEAT DISK MARKERS</text>
+  <text x="142" y="1304" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="19" font-weight="700" fill="#1E2430">The agent subprocess can never read or overwrite parent Python memory.</text>
+  <text x="142" y="1336" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#334155">Hashes, file inventory, and baseline_tests_run stay safe in fix_bug.py until Phase 3.</text>
+
+  <!-- Footer -->
+  <text x="108" y="1418" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" fill="#64748B">Project 4 Complete Flow Book • Phase 1</text>
+  <text x="1094" y="1418" text-anchor="end" font-family="'Segoe Print', 'Comic Sans MS', cursive" font-size="17" font-weight="700" fill="#1D4ED8">Next: Phase 2 Sandboxed Agent Loop →</text>
+</svg>
